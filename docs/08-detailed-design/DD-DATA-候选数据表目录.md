@@ -1,6 +1,6 @@
 # Orbit · 详细设计候选数据表目录
 
-> V1.0｜168张唯一候选业务表；DD-02 90张、DD-03 78张。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
+> V1.0｜250张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
 
 | 专题 | 模块 | Schema | 表数 |
 | --- | --- | --- | --- |
@@ -15,6 +15,8 @@
 | DD-03 | MOD-09 | baseline | 11 |
 | DD-03 | MOD-10 | risk | 9 |
 | DD-03 | MOD-11 | collaboration | 14 |
+| DD-04 | MOD-01 | requirement | 40 |
+| DD-04 | MOD-02 | work | 42 |
 
 ## 完整表目录
 
@@ -188,5 +190,87 @@
 | DD-03 | MOD-11 | collaboration | `notification_delivery_attempt` | 实际发送尝试 | 候选 | DD-03:L1390 |
 | DD-03 | MOD-11 | collaboration | `notification_digest` | 合法汇总及原消息关联 | 候选 | DD-03:L1391 |
 | DD-03 | MOD-11 | collaboration | `notification_preference` | 个人通知偏好 | 候选 | DD-03:L1392 |
+| DD-04 | MOD-01 | requirement | `upstream_requirement` | id、upstream_code、title、origin_type；上游稳定身份 | 候选 | DD-04原文:L97 |
+| DD-04 | MOD-01 | requirement | `upstream_reference` | upstream_id、provider_code、external_object_type、external_key、evidence_ref；来源命名空间及外部号 | 候选 | DD-04原文:L98 |
+| DD-04 | MOD-01 | requirement | `requirement` | id、requirement_no、upstream_id、system_id、title、lifecycle_status、current_stage_code、current_stage_instance_id、row_version；正式源需求 | 候选 | DD-04原文:L99 |
+| DD-04 | MOD-01 | requirement | `requirement_source` | requirement_id、source_type、proposer_ref、source_document_version_ref、received_at；来源与原材料 | 候选 | DD-04原文:L100 |
+| DD-04 | MOD-01 | requirement | `requirement_relation` | requirement_id、related_requirement_id、relation_type、basis_ref；重复/关联/后续修复关系 | 候选 | DD-04原文:L101 |
+| DD-04 | MOD-01 | requirement | `requirement_classification` | requirement_id、dimension_code、dictionary_item_ref、version_ref；多维分类 | 候选 | DD-04原文:L102 |
+| DD-04 | MOD-01 | requirement | `requirement_participant` | requirement_id、person_id、duty_code、effective_from/to、assignment_generation；实际职责，不授予权限 | 候选 | DD-04原文:L103 |
+| DD-04 | MOD-01 | requirement | `requirement_scope_version` | requirement_id、version_no、spec_set_id、baseline_version_ref、publication_status；批准范围版本 | 候选 | DD-04原文:L104 |
+| DD-04 | MOD-01 | requirement | `specification_item` | requirement_id、item_code、item_type；稳定规格/规则条目 | 候选 | DD-04原文:L105 |
+| DD-04 | MOD-01 | requirement | `specification_revision` | item_id、revision_no、title、body、source_ref、content_hash；条目版本 | 候选 | DD-04原文:L106 |
+| DD-04 | MOD-01 | requirement | `specification_set` | requirement_id、version_no、document_version_ref、publication_status、fingerprint；完整规格集合 | 候选 | DD-04原文:L107 |
+| DD-04 | MOD-01 | requirement | `specification_set_item` | set_id、item_id、revision_id；集合固定成员 | 候选 | DD-04原文:L108 |
+| DD-04 | MOD-01 | requirement | `specification_unit_binding` | scope_version_id、item_id、revision_id、delivery_unit_id、binding_role；主要/其他适用 | 候选 | DD-04原文:L109 |
+| DD-04 | MOD-01 | requirement | `delivery_unit` | requirement_id、unit_code、required_flag、lifecycle_status、row_version；独立交付身份（必要属性随批准范围冻结） | 候选 | DD-04原文:L110 |
+| DD-04 | MOD-01 | requirement | `delivery_scope_item` | scope_version_id、delivery_unit_id、required_flag、planned_scope_ref；范围成员及必要性快照 | 候选 | DD-04原文:L111 |
+| DD-04 | MOD-01 | requirement | `acceptance_criterion` | requirement_id、criterion_code；验收标准身份 | 候选 | DD-04原文:L112 |
+| DD-04 | MOD-01 | requirement | `acceptance_criterion_revision` | criterion_id、revision_no、condition_text、expected_result、source_ref；标准版本 | 候选 | DD-04原文:L113 |
+| DD-04 | MOD-01 | requirement | `specification_criterion_link` | scope_version_id、spec_revision_id、criterion_revision_id、delivery_unit_id；验收适用关系 | 候选 | DD-04原文:L114 |
+| DD-04 | MOD-01 | requirement | `requirement_question` | requirement_id、question_no、question_text、blocking_level、responsible_person_id、due_at、status、row_version；疑问 | 候选 | DD-04原文:L115 |
+| DD-04 | MOD-01 | requirement | `question_resolution` | question_id、answer、actor_id、decision_type、evidence_ref、confirmed_at；答复确认及历史 | 候选 | DD-04原文:L116 |
+| DD-04 | MOD-01 | requirement | `external_authorization_ref` | requirement_id、purpose、external_process_ref、authorized_scope_ref、evidence_ref、validity_ref；正式立项/授权/关闭引用 | 候选 | DD-04原文:L117 |
+| DD-04 | MOD-01 | requirement | `technical_impact_set` | requirement_id、spec_set_id、purpose、version_no、publication_status；初步/正式影响版本 | 候选 | DD-04原文:L118 |
+| DD-04 | MOD-01 | requirement | `technical_impact_item` | impact_set_id、target_type、target_ref、impact_type、assessment、evidence_ref、owner_person_id；影响项 | 候选 | DD-04原文:L119 |
+| DD-04 | MOD-01 | requirement | `technical_design_version` | requirement_id、version_no、document_version_ref、impact_set_id、baseline_version_ref、review_ref；设计版本 | 候选 | DD-04原文:L120 |
+| DD-04 | MOD-01 | requirement | `requirement_dependency` | requirement_id、target_system_id、target_object_ref、stage_code、required_flag、follow_person_id、due_at、status；跨系统事项 | 候选 | DD-04原文:L121 |
+| DD-04 | MOD-01 | requirement | `dependency_resolution` | dependency_id、decision、evidence_ref、actor_id、verified_at；依赖核验历史 | 候选 | DD-04原文:L122 |
+| DD-04 | MOD-01 | requirement | `requirement_transition` | requirement_id、from_stage、to_stage、operation_id、stage_instance_ref、basis_ref、occurred_at；正式源流转记录（非引擎履历） | 候选 | DD-04原文:L123 |
+| DD-04 | MOD-01 | requirement | `requirement_change` | requirement_id、change_no、change_type、original_scope_ref、status、approval_ref、row_version；变更申请 | 候选 | DD-04原文:L124 |
+| DD-04 | MOD-01 | requirement | `requirement_change_item` | change_id、target_type、old_revision_ref、new_revision_ref、difference_ref；实际差异 | 候选 | DD-04原文:L125 |
+| DD-04 | MOD-01 | requirement | `requirement_change_impact` | change_id、impact_assessment_ref、target_module、target_object_ref；公共影响结论引用 | 候选 | DD-04原文:L126 |
+| DD-04 | MOD-01 | requirement | `testing_cycle` | requirement_id、delivery_unit_id、test_type、cycle_no、target_baseline_ref、status；SIT/UAT轮次 | 候选 | DD-04原文:L127 |
+| DD-04 | MOD-01 | requirement | `test_case_ref` | cycle_id、case_identity、case_version、external_ref、criterion_ref；实际用例引用 | 候选 | DD-04原文:L128 |
+| DD-04 | MOD-01 | requirement | `test_execution` | cycle_id、case_ref_id、actual_baseline_ref、environment_ref、source_result_ref、result_code、evidence_ref、executed_at；实际结果 | 候选 | DD-04原文:L129 |
+| DD-04 | MOD-01 | requirement | `test_coverage_link` | cycle_id、spec_revision_id、criterion_revision_id、delivery_unit_id、execution_id；实际覆盖引用 | 候选 | DD-04原文:L130 |
+| DD-04 | MOD-01 | requirement | `defect_ref` | cycle_id、external_defect_ref、severity_ref、scope_judgment、verification_ref；缺陷权威来源引用或内部登记 | 候选 | DD-04原文:L131 |
+| DD-04 | MOD-01 | requirement | `defect_fix_link` | defect_id、task_id、target_baseline_ref、regression_ref；修复及回归关联 | 候选 | DD-04原文:L132 |
+| DD-04 | MOD-01 | requirement | `delivery_release_ref` | delivery_unit_id、release_scope_ref、actual_batch_ref、actual_baseline_ref；候选/实际发布关联 | 候选 | DD-04原文:L133 |
+| DD-04 | MOD-01 | requirement | `delivery_verification` | delivery_unit_id、verification_type、actual_release_ref、basis_ref、actor_id、result_code、evidence_ref、due_at；技术/业务独立结果 | 候选 | DD-04原文:L134 |
+| DD-04 | MOD-01 | requirement | `closure_record` | requirement_id、approved_scope_ref、closing_basis_ref、approval_ref、archive_ref、closed_at；实际关闭依据 | 候选 | DD-04原文:L135 |
+| DD-04 | MOD-01 | requirement | `deferred_governance_ref` | closure_id/change_ref、governance_object_ref、authorization_ref、owner_person_id、due_at、criterion_ref；获准延后治理引用 | 候选 | DD-04原文:L136 |
+| DD-04 | MOD-02 | work | `wbs_node` | id、wbs_scope_ref、parent_id、node_type、task_id、sort_order、row_version；汇总/执行叶树 | 候选 | DD-04原文:L256 |
+| DD-04 | MOD-02 | work | `task` | id、task_no、task_type、owner_system_id、title、completion_criterion_ref、execution_status、control_status、row_version；唯一执行任务 | 候选 | DD-04原文:L257 |
+| DD-04 | MOD-02 | work | `task_source_ref` | task_id、source_module、source_object_type、source_object_id、source_intent_key；多来源、去重 | 候选 | DD-04原文:L258 |
+| DD-04 | MOD-02 | work | `task_beneficiary` | task_id、beneficiary_type、beneficiary_id、relation_role、effective_scope_ref、stage_code；主要/受益关系 | 候选 | DD-04原文:L259 |
+| DD-04 | MOD-02 | work | `task_spec_ref` | task_id、spec_revision_ref、delivery_unit_ref、purpose；规格与实际适用范围 | 候选 | DD-04原文:L260 |
+| DD-04 | MOD-02 | work | `task_type_template` | template_code、task_type、owner；专业模板身份 | 候选 | DD-04原文:L261 |
+| DD-04 | MOD-02 | work | `task_template_version` | template_id、version_no、completion_rule_ref、quality_binding_ref、config_version_ref；成果及验收模板版本 | 候选 | DD-04原文:L262 |
+| DD-04 | MOD-02 | work | `task_assignment` | task_id、person_id、duty_type、generation、acceptance_status、effective_from/to、basis_ref；实际人员责任 | 候选 | DD-04原文:L263 |
+| DD-04 | MOD-02 | work | `task_handover` | task_id、old_assignment_ref、new_assignment_ref、remaining_estimate_ref、evidence_ref、status；合法交接 | 候选 | DD-04原文:L264 |
+| DD-04 | MOD-02 | work | `task_result_ref` | task_id、result_type、content_version_ref、code_ref、basis_ref；成果、代码固定引用 | 候选 | DD-04原文:L265 |
+| DD-04 | MOD-02 | work | `task_acceptance` | task_id、attempt_no、actor_person_id、decision_code、result_basis_ref、quality_ref、decided_at；实际验收决定 | 候选 | DD-04原文:L266 |
+| DD-04 | MOD-02 | work | `task_transition` | task_id、operation_id、from_state、to_state、actor_id、occurred_at；源状态历史 | 候选 | DD-04原文:L267 |
+| DD-04 | MOD-02 | work | `effort_estimate` | task_id、estimate_type、version_no、optimistic、most_likely、pessimistic、normalized_hours、unit_version_ref、basis_ref；首次/批准/ETC等估算版本 | 候选 | DD-04原文:L268 |
+| DD-04 | MOD-02 | work | `effort_entry` | id、task_id、person_id、work_date、origin_type、operation_identity；实际投入稳定身份 | 候选 | DD-04原文:L269 |
+| DD-04 | MOD-02 | work | `effort_entry_revision` | entry_id、revision_no、original_value、unit_version_ref、normalized_hours、correction_basis_ref、recorded_by、effective_status；登记/修正历史 | 候选 | DD-04原文:L270 |
+| DD-04 | MOD-02 | work | `effort_confirmation_batch` | person_id、period_start/end、confirmation_status、approval_ref；周/适用确认批次 | 候选 | DD-04原文:L271 |
+| DD-04 | MOD-02 | work | `effort_confirmation_item` | batch_id、entry_id、revision_id、decision；固定确认版本，不复制实际投入 | 候选 | DD-04原文:L272 |
+| DD-04 | MOD-02 | work | `effort_allocation_rule` | task_id、version_no、basis_ref、effective_scope、approval_ref；批准共享分摊规则 | 候选 | DD-04原文:L273 |
+| DD-04 | MOD-02 | work | `effort_allocation_item` | rule_id、beneficiary_ref、allocation_mode、weight_or_amount；分摊规则明细（实际分摊可由固定版本计算并对账，正式报告快照归insight） | 候选 | DD-04原文:L274 |
+| DD-04 | MOD-02 | work | `plan` | id、plan_code、source_object_ref、original_approved_version_id、current_approved_version_id、row_version；稳定计划 | 候选 | DD-04原文:L275 |
+| DD-04 | MOD-02 | work | `plan_version` | plan_id、version_no、calendar_version_ref、baseline_ref、status、approval_ref、fingerprint；批准/候选版本 | 候选 | DD-04原文:L276 |
+| DD-04 | MOD-02 | work | `plan_task` | plan_version_id、task_id、primary_schedule_flag、main_schedule_ref、planned_start/end、effort_estimate_ref、approved_weight；范围及安排快照 | 候选 | DD-04原文:L277 |
+| DD-04 | MOD-02 | work | `plan_wbs_item` | plan_version_id、wbs_node_id、parent_snapshot_ref、task_id、node_kind、required_flag；固定WBS结构及适用范围 | 候选 | DD-04原文:L278 |
+| DD-04 | MOD-02 | work | `plan_milestone` | plan_version_id、milestone_code、target_date、source_stage_ref、required_scope_ref；计划里程碑 | 候选 | DD-04原文:L279 |
+| DD-04 | MOD-02 | work | `plan_dependency` | plan_version_id、predecessor_ref、successor_ref、dependency_type、lag_value、lag_calendar_ref、required_flag、source_ref；版本化边 | 候选 | DD-04原文:L280 |
+| DD-04 | MOD-02 | work | `dependency_graph_guard` | guard_key、generation；正式有效跨计划图保护 | 候选 | DD-04原文:L281 |
+| DD-04 | MOD-02 | work | `plan_scenario` | plan_id、input_fingerprint、base_version_ref、proposal_ref、assessment_ref、status；预演候选，不占正式容量 | 候选 | DD-04原文:L282 |
+| DD-04 | MOD-02 | work | `plan_forecast` | plan_id、input_fingerprint、generation、calculated_at、completeness_status；预测运行结果 | 候选 | DD-04原文:L283 |
+| DD-04 | MOD-02 | work | `plan_forecast_item` | forecast_id、task/milestone_ref、earliest/latest、float、forecast_finish、risk_ref；理论与资源可行预测明细（类型区分） | 候选 | DD-04原文:L284 |
+| DD-04 | MOD-02 | work | `capacity_profile` | person_id、effective_from/to、calendar_version_ref、standard_hours、temporary_authorization_ref、version_no；标准及授权临时容量 | 候选 | DD-04原文:L285 |
+| DD-04 | MOD-02 | work | `capacity_unavailability` | person_id、start_at、end_at、reason_type、source_ref、effective_status；不可用区间 | 候选 | DD-04原文:L286 |
+| DD-04 | MOD-02 | work | `capacity_reservation` | person_id、capacity_date/rule_ref、purpose、system_scope_ref、reserved_hours、version_ref；适用预留 | 候选 | DD-04原文:L287 |
+| DD-04 | MOD-02 | work | `capacity_allocation` | allocation_identity、plan_version_id、task_id、person_id、capacity_date、planned_hours、effective_status、basis_ref；唯一有效安排及历史 | 候选 | DD-04原文:L288 |
+| DD-04 | MOD-02 | work | `capacity_reservation_use` | allocation_id、reservation_ref、used_hours、basis_ref；实际计划消耗预留明细 | 候选 | DD-04原文:L289 |
+| DD-04 | MOD-02 | work | `capacity_guard` | person_id、capacity_date、generation；全局日保护行 | 候选 | DD-04原文:L290 |
+| DD-04 | MOD-02 | work | `capacity_policy_guard` | person/scope_ref、effective_generation；容量及适用规则变更保护 | 候选 | DD-04原文:L291 |
+| DD-04 | MOD-02 | work | `capacity_coordination` | plan_id、scenario_ref、conflict_scope_ref、approval_ref、effective_plan_ref；合法协调及缺口依据 | 候选 | DD-04原文:L292 |
+| DD-04 | MOD-02 | work | `skill_definition` | skill_code、skill_type、system_component_ref、definition、rule_version_ref；能力分类 | 候选 | DD-04原文:L293 |
+| DD-04 | MOD-02 | work | `person_skill_assessment` | person_id、skill_id、level_code、assessment_type、evidence_ref、assessor_id、confirmed_at、validity；能力评估历史 | 候选 | DD-04原文:L294 |
+| DD-04 | MOD-02 | work | `module_skill_coverage` | component_ref、person_id、coverage_role、assessment_ref、effective_from/to；主备能力覆盖，非正式任职 | 候选 | DD-04原文:L295 |
+| DD-04 | MOD-02 | work | `development_plan` | person_id、mentor_person_id、goal、due_at、status、basis_ref；培养计划 | 候选 | DD-04原文:L296 |
+| DD-04 | MOD-02 | work | `development_plan_item` | plan_id、skill_id、task_id、expected_evidence_ref、verification_ref；培养活动与成果 | 候选 | DD-04原文:L297 |
 
 同一Schema+表名唯一。未生成DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
