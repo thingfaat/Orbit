@@ -1,6 +1,6 @@
 # Orbit · 详细设计候选数据表目录
 
-> V1.0｜250张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
+> V1.0｜344张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）、DD-05 94张（MOD-03 65、MOD-18 29）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
 
 | 专题 | 模块 | Schema | 表数 |
 | --- | --- | --- | --- |
@@ -17,6 +17,8 @@
 | DD-03 | MOD-11 | collaboration | 14 |
 | DD-04 | MOD-01 | requirement | 40 |
 | DD-04 | MOD-02 | work | 42 |
+| DD-05 | MOD-03 | review | 65 |
+| DD-05 | MOD-18 | ai | 29 |
 
 ## 完整表目录
 
@@ -272,5 +274,99 @@
 | DD-04 | MOD-02 | work | `module_skill_coverage` | component_ref、person_id、coverage_role、assessment_ref、effective_from/to；主备能力覆盖，非正式任职 | 候选 | DD-04原文:L295 |
 | DD-04 | MOD-02 | work | `development_plan` | person_id、mentor_person_id、goal、due_at、status、basis_ref；培养计划 | 候选 | DD-04原文:L296 |
 | DD-04 | MOD-02 | work | `development_plan_item` | plan_id、skill_id、task_id、expected_evidence_ref、verification_ref；培养活动与成果 | 候选 | DD-04原文:L297 |
+| DD-05 | MOD-03 | review | `repository` | repository_no、connection_ref、external_namespace、external_repo_id、object_format、status、current_scope_version_id；稳定仓库及业务状态 | 候选 | DD-05原文:L258 |
+| DD-05 | MOD-03 | review | `repository_binding` | repository_id、system_ref、module_ref、path_scope、valid_from、valid_to、binding_version；多系统共享仓库及实际授权范围依据 | 候选 | DD-05原文:L259 |
+| DD-05 | MOD-03 | review | `repository_scope_version` | repository_id、version_no、scope_fingerprint、approval_ref、effective_at；正式范围版本 | 候选 | DD-05原文:L260 |
+| DD-05 | MOD-03 | review | `repository_scope_rule` | scope_version_id、rule_type、pattern、file_category、mandatory_flag、handling_mode；分支及目录适用配置 | 候选 | DD-05原文:L261 |
+| DD-05 | MOD-03 | review | `repository_branch` | repository_id、ref_name、branch_type、status、last_observation_id；稳定ref身份及当前观察指针 | 候选 | DD-05原文:L262 |
+| DD-05 | MOD-03 | review | `repository_guard` | repository_id、generation；仓库范围和生命周期共同保护 | 候选 | DD-05原文:L263 |
+| DD-05 | MOD-03 | review | `branch_guard` | branch_id、generation；同一ref正式观察及游标保护 | 候选 | DD-05原文:L264 |
+| DD-05 | MOD-03 | review | `scan_run` | repository_id、scope_version_id、trigger_ref、status、execution_job_ref、generation；扫描业务意图与执行引用 | 候选 | DD-05原文:L265 |
+| DD-05 | MOD-03 | review | `ref_observation` | scan_run_id、branch_id、previous_observation_id、head_oid、observed_at、manifest_fingerprint、status；固定ref观察及完整性 | 候选 | DD-05原文:L266 |
+| DD-05 | MOD-03 | review | `observation_commit` | observation_id、commit_id、reachability_code、discovery_code；本次观察的可达/变化关系，物理增量或分段实现待验证 | 候选 | DD-05原文:L267 |
+| DD-05 | MOD-03 | review | `commit_object` | repository_id、object_format、oid、tree_oid、author_identity_ref、committer_identity_ref、author_time、commit_time、first_seen_at；Git提交索引 | 候选 | DD-05原文:L268 |
+| DD-05 | MOD-03 | review | `commit_parent` | commit_id、parent_oid、parent_order；实际父提交及顺序 | 候选 | DD-05原文:L269 |
+| DD-05 | MOD-03 | review | `commit_diff` | commit_id、comparison_kind、reference_oid、target_oid、algorithm_version、manifest_fingerprint；实际差异参照 | 候选 | DD-05原文:L270 |
+| DD-05 | MOD-03 | review | `file_change` | diff_id、old_path、new_path、old_blob_oid、new_blob_oid、change_kind、parse_state；实际文件差异、重命名等 | 候选 | DD-05原文:L271 |
+| DD-05 | MOD-03 | review | `code_identity_mapping` | repository_id、git_identity_key、person_ref、source_ref、valid_from、valid_to、mapping_status；Git身份映射依据，人员身份仍organization权威 | 候选 | DD-05原文:L272 |
+| DD-05 | MOD-03 | review | `code_attribution` | commit_id、file_change_id、scope_ref、beneficiary_type、beneficiary_ref、status、version_no；代码归属范围及历史修订 | 候选 | DD-05原文:L273 |
+| DD-05 | MOD-03 | review | `attribution_evidence` | attribution_id、source_type、source_ref、confidence_state、confirmed_by、confirmed_at；归属候选及核验依据 | 候选 | DD-05原文:L274 |
+| DD-05 | MOD-03 | review | `review_target` | target_type、source_module、source_object_ref、current_version_id、status；四层审查稳定目标身份 | 候选 | DD-05原文:L275 |
+| DD-05 | MOD-03 | review | `review_target_version` | target_id、version_no、baseline_version_ref、manifest_fingerprint、rule_set_id、basis_generation、status；固定实际审查目标 | 候选 | DD-05原文:L276 |
+| DD-05 | MOD-03 | review | `review_target_component` | target_version_id、repository_id、component_type、reference_oid、target_oid、artifact_ref、scope_ref；多仓库及实际制品/范围清单 | 候选 | DD-05原文:L277 |
+| DD-05 | MOD-03 | review | `review_target_binding` | target_version_id、source_type、source_ref、source_version_ref、binding_role；规格、设计、任务、交付及发布引用 | 候选 | DD-05原文:L278 |
+| DD-05 | MOD-03 | review | `review_target_guard` | target_id、generation；当前目标及必要事实保护 | 候选 | DD-05原文:L279 |
+| DD-05 | MOD-03 | review | `scope_reconciliation` | target_version_id、generation、status、approval_ref、assessed_at；实际与批准范围核验 | 候选 | DD-05原文:L280 |
+| DD-05 | MOD-03 | review | `scope_difference` | reconciliation_id、component_ref、difference_type、impact_state、evidence_ref、resolution_ref；遗漏、残留、共享及隔离差异 | 候选 | DD-05原文:L281 |
+| DD-05 | MOD-03 | review | `review_obligation` | target_version_id、scope_key、rule_version_id、execution_kind、applicability_state、obligation_key；实际审查义务 | 候选 | DD-05原文:L282 |
+| DD-05 | MOD-03 | review | `obligation_assessment` | obligation_id、result_id、method、coverage_state、conclusion、validity_state、basis_generation；独立覆盖结果及有效性 | 候选 | DD-05原文:L283 |
+| DD-05 | MOD-03 | review | `review_reuse_assessment` | source_assessment_id、target_obligation_id、comparison_ref、decision、basis_generation、evidence_ref；复用合法适用证明 | 候选 | DD-05原文:L284 |
+| DD-05 | MOD-03 | review | `analysis_snapshot` | target_version_id、analyzer_version、configuration_ref、manifest_fingerprint、parse_status；确定性分析实际快照 | 候选 | DD-05原文:L285 |
+| DD-05 | MOD-03 | review | `code_symbol` | analysis_snapshot_id、component_id、blob_oid、symbol_key、path、start_line、end_line、resolution_state；精确结构定位 | 候选 | DD-05原文:L286 |
+| DD-05 | MOD-03 | review | `code_relation` | analysis_snapshot_id、source_symbol_id、target_symbol_ref、relation_type、resolution_state、evidence_ref；调用/Mapper/配置等关系 | 候选 | DD-05原文:L287 |
+| DD-05 | MOD-03 | review | `context_manifest` | target_version_id、slice_id、round_no、manifest_fingerprint、budget_ref、completeness_state；五层实际上下文清单 | 候选 | DD-05原文:L288 |
+| DD-05 | MOD-03 | review | `context_item` | manifest_id、layer_code、source_type、source_ref、source_version_ref、classification、transform_ref、included_flag；固定来源及脱敏/裁剪依据 | 候选 | DD-05原文:L289 |
+| DD-05 | MOD-03 | review | `context_request` | manifest_id、request_type、requested_ref、decision、reason_code、result_manifest_id；受控补充及拒绝事实 | 候选 | DD-05原文:L290 |
+| DD-05 | MOD-03 | review | `review_rule` | rule_code、category_code、owner_ref、status；专业规则稳定身份 | 候选 | DD-05原文:L291 |
+| DD-05 | MOD-03 | review | `review_rule_version` | rule_id、version_no、executor_kind、condition_tree、required_context_ref、severity_policy_ref、exclusion_ref、approval_ref；规则实际语义及发布版本 | 候选 | DD-05原文:L292 |
+| DD-05 | MOD-03 | review | `review_rule_binding` | rule_version_id、scope_type、scope_ref、layer_code、mandatory_flag、config_version_ref、valid_from、valid_to；五层适用绑定 | 候选 | DD-05原文:L293 |
+| DD-05 | MOD-03 | review | `review_rule_set` | target_version_ref、config_version_ref、fingerprint、resolution_state；实际解析的规则集合 | 候选 | DD-05原文:L294 |
+| DD-05 | MOD-03 | review | `review_rule_set_item` | rule_set_id、rule_version_id、applicability_state、resolution_ref；实际成员及合法冲突/排除依据 | 候选 | DD-05原文:L295 |
+| DD-05 | MOD-03 | review | `review_rule_validation` | rule_version_id、evaluation_run_ref、case_version_ref、decision、reviewer_ref、evidence_ref；专业规则验证及发布依据 | 候选 | DD-05原文:L296 |
+| DD-05 | MOD-03 | review | `review_strategy_version` | strategy_code、version_no、scenario_type、rule_policy_ref、ai_policy_version_ref、context_policy_ref、approval_ref；专业审查策略版本 | 候选 | DD-05原文:L297 |
+| DD-05 | MOD-03 | review | `review_schedule` | repository_scope_ref、schedule_config_ref、strategy_version_id、status；业务夜间调度配置引用，不替代Quartz | 候选 | DD-05原文:L298 |
+| DD-05 | MOD-03 | review | `review_batch` | trigger_type、business_date、schedule_ref、scope_fingerprint、status、report_cutoff_at；实际审查批次 | 候选 | DD-05原文:L299 |
+| DD-05 | MOD-03 | review | `review_request` | request_key、request_fingerprint、source_ref、target_version_id、trigger_type、requested_by；业务意图幂等 | 候选 | DD-05原文:L300 |
+| DD-05 | MOD-03 | review | `review_task` | target_version_id、strategy_version_id、batch_ref、request_ref、status、priority、generation；业务审查任务 | 候选 | DD-05原文:L301 |
+| DD-05 | MOD-03 | review | `review_task_obligation` | task_id、obligation_id、participation_kind；任务义务及共用执行关联 | 候选 | DD-05原文:L302 |
+| DD-05 | MOD-03 | review | `review_slice` | task_id、slice_key、scope_manifest_ref、status、generation；可恢复分析切片 | 候选 | DD-05原文:L303 |
+| DD-05 | MOD-03 | review | `review_slice_obligation` | slice_id、obligation_id、execution_role；切片与义务对应 | 候选 | DD-05原文:L304 |
+| DD-05 | MOD-03 | review | `review_execution_ref` | slice_id、job_ref、item_ref、attempt_ref、effect_ref、execution_epoch；通用执行引用，不重造Attempt | 候选 | DD-05原文:L305 |
+| DD-05 | MOD-03 | review | `review_result` | slice_id、result_key、invocation_ref、rule_set_id、manifest_id、result_state、validation_state、generation；不可变专业结果 | 候选 | DD-05原文:L306 |
+| DD-05 | MOD-03 | review | `review_result_evidence` | result_id、context_item_ref、code_symbol_ref、source_version_ref、locator、evidence_hash、validation_state；实际证据定位 | 候选 | DD-05原文:L307 |
+| DD-05 | MOD-03 | review | `review_finding` | result_id、rule_version_id、finding_key、severity_candidate、evidence_state、trigger_summary、impact_summary；一次实际发现 | 候选 | DD-05原文:L308 |
+| DD-05 | MOD-03 | review | `finding_evidence` | finding_id、evidence_id、evidence_role；发现与多个证据 | 候选 | DD-05原文:L309 |
+| DD-05 | MOD-03 | review | `review_issue` | issue_no、root_fingerprint、owner_ref、workflow_status、row_version；统一治理身份 | 候选 | DD-05原文:L310 |
+| DD-05 | MOD-03 | review | `issue_finding` | issue_id、finding_id、association_status、association_decision_ref；发现归并及拆分历史 | 候选 | DD-05原文:L311 |
+| DD-05 | MOD-03 | review | `issue_target_assessment` | issue_id、target_version_id、scope_key、presence_state、severity_code、evidence_state、validity_state、basis_generation；各实际目标存在性及风险 | 候选 | DD-05原文:L312 |
+| DD-05 | MOD-03 | review | `issue_relation` | source_issue_id、target_issue_id、relation_type、decision_ref；归并/拆分/复发/新问题 | 候选 | DD-05原文:L313 |
+| DD-05 | MOD-03 | review | `issue_confirmation` | issue_id、assessment_id、actor_ref、responsibility_ref、decision、evidence_ref；责任确认与选择 | 候选 | DD-05原文:L314 |
+| DD-05 | MOD-03 | review | `remediation_link` | issue_id、assessment_id、task_ref、relation_type、source_intent_key；唯一整改任务受控关联 | 候选 | DD-05原文:L315 |
+| DD-05 | MOD-03 | review | `remediation_evidence` | remediation_link_id、commit_ref、test_ref、target_ref、evidence_ref；实际修复与测试依据 | 候选 | DD-05原文:L316 |
+| DD-05 | MOD-03 | review | `review_submission` | issue_id、assessment_id、submission_type、evidence_fingerprint、rule_version_ref、status、submitted_by；整改或理由提交及防重复复核 | 候选 | DD-05原文:L317 |
+| DD-05 | MOD-03 | review | `review_verification` | submission_id、target_version_id、review_task_ref、result_ref、conclusion、validity_state、generation；独立整改/理由复核事实 | 候选 | DD-05原文:L318 |
+| DD-05 | MOD-03 | review | `issue_adjudication` | assessment_id、verification_ref、actor_ref、decision、severity_before、severity_after、evidence_ref、authorization_ref；实际人工裁决 | 候选 | DD-05原文:L319 |
+| DD-05 | MOD-03 | review | `issue_disposition` | assessment_id、disposition_type、decision_ref、exception_ref、validity_state、effective_at、expires_at；修复/误报/风险接受的合法处置引用 | 候选 | DD-05原文:L320 |
+| DD-05 | MOD-03 | review | `issue_history` | issue_id、operation_ref、from_state、to_state、actor_ref、occurred_at、basis_ref；领域履历，统一审计另由audit承担 | 候选 | DD-05原文:L321 |
+| DD-05 | MOD-03 | review | `review_alternative_ref` | target_version_id、obligation_id、alternative_review_ref、evidence_ref、validity_state；合法人工替代具体义务引用，不复制quality事实 | 候选 | DD-05原文:L322 |
+| DD-05 | MOD-18 | ai | `model_service` | service_code、provider_type、connection_ref、owner_ref、status；授权服务来源及连接引用 | 候选 | DD-05原文:L328 |
+| DD-05 | MOD-18 | ai | `model_deployment` | service_id、deployment_code、model_name、current_version_id、status；实际模型入口稳定身份 | 候选 | DD-05原文:L329 |
+| DD-05 | MOD-18 | ai | `model_deployment_version` | deployment_id、version_no、endpoint_ref、credential_ref、reported_version_state、capability_ref、approval_ref；固定实际配置及秘密引用 | 候选 | DD-05原文:L330 |
+| DD-05 | MOD-18 | ai | `model_capability_profile` | deployment_id、version_no、protocol_code、context_limit、output_limit、schema_mode、usage_mode、verification_ref、status；经核验的实际能力 | 候选 | DD-05原文:L331 |
+| DD-05 | MOD-18 | ai | `model_access_policy` | deployment_version_id、purpose_code、scope_ref、classification_code、authorization_ref、valid_from、valid_to、status；用途/系统/数据许可事实引用 | 候选 | DD-05原文:L332 |
+| DD-05 | MOD-18 | ai | `model_policy_guard` | deployment_id、generation；授权与强制安全配置同步保护 | 候选 | DD-05原文:L333 |
+| DD-05 | MOD-18 | ai | `prompt_template` | template_code、owner_module、purpose_code、status；可信Prompt资产稳定身份 | 候选 | DD-05原文:L334 |
+| DD-05 | MOD-18 | ai | `prompt_version` | template_id、version_no、content_version_ref、schema_version_ref、variable_schema、approval_ref、fingerprint；不可变Prompt及数据边界 | 候选 | DD-05原文:L335 |
+| DD-05 | MOD-18 | ai | `ai_output_schema` | schema_code、version_no、schema_content、validator_version、status；受控输出结构版本 | 候选 | DD-05原文:L336 |
+| DD-05 | MOD-18 | ai | `ai_policy_version` | policy_code、version_no、purpose_code、prompt_version_ref、schema_ref、budget_policy_ref、approval_ref；实际调用策略版本 | 候选 | DD-05原文:L337 |
+| DD-05 | MOD-18 | ai | `ai_policy_candidate` | policy_version_id、deployment_version_id、priority、capability_conditions、fallback_conditions；授权候选及切换条件 | 候选 | DD-05原文:L338 |
+| DD-05 | MOD-18 | ai | `ai_budget_policy` | policy_code、version_no、unit_code、limit_value、window_rule、scope_ref、approval_ref；实际资源约束版本 | 候选 | DD-05原文:L339 |
+| DD-05 | MOD-18 | ai | `ai_budget_bucket` | policy_version_id、dimension_key、window_start、window_end、unit_code、generation；各适用额度桶共同保护 | 候选 | DD-05原文:L340 |
+| DD-05 | MOD-18 | ai | `ai_budget_reservation` | invocation_attempt_id、bucket_id、reserved_amount、settled_amount、status、expires_at；各维度预约及未结算占用 | 候选 | DD-05原文:L341 |
+| DD-05 | MOD-18 | ai | `ai_resource_lease` | pool_key、attempt_ref、slot_key、execution_epoch、lease_until、external_state；并发位与外部不确定执行状态 | 候选 | DD-05原文:L342 |
+| DD-05 | MOD-18 | ai | `ai_invocation` | source_module、source_object_ref、purpose_code、intent_key、request_fingerprint、policy_version_id、status；业务调用意图 | 候选 | DD-05原文:L343 |
+| DD-05 | MOD-18 | ai | `ai_invocation_attempt` | invocation_id、attempt_no、deployment_version_id、prompt_version_id、actual_model_ref、external_request_ref、status、execution_ref、epoch；实际传输尝试 | 候选 | DD-05原文:L344 |
+| DD-05 | MOD-18 | ai | `ai_payload_manifest` | attempt_id、source_manifest_ref、payload_hash、classification、transform_ref、input_estimate、estimate_method、content_ref；实际最小化外发内容依据 | 候选 | DD-05原文:L345 |
+| DD-05 | MOD-18 | ai | `ai_dispatch_permit` | attempt_id、payload_hash、authorization_version_ref、policy_generation、endpoint_ref、status、expires_at、consumed_at；一次性实际派发许可与撤销边界 | 候选 | DD-05原文:L346 |
+| DD-05 | MOD-18 | ai | `ai_usage_record` | attempt_id、usage_key、unit_code、actual_amount、usage_state、source_ref、recorded_at；真实使用及未知用量 | 候选 | DD-05原文:L347 |
+| DD-05 | MOD-18 | ai | `ai_usage_adjustment` | usage_record_id、correction_ref、delta_amount、actor_ref、reason_code；用量对账追加更正 | 候选 | DD-05原文:L348 |
+| DD-05 | MOD-18 | ai | `ai_response` | attempt_id、response_key、content_ref、response_hash、actual_model_version、version_state、received_at；受控响应及版本事实 | 候选 | DD-05原文:L349 |
+| DD-05 | MOD-18 | ai | `ai_validation_result` | response_id、schema_ref、validator_version、validation_state、diagnostic_ref；通用结构校验 | 候选 | DD-05原文:L350 |
+| DD-05 | MOD-18 | ai | `ai_outcome_reconciliation` | attempt_id、verification_ref、external_state、usage_state、decision、checked_at；未知结果及外部效果核验 | 候选 | DD-05原文:L351 |
+| DD-05 | MOD-18 | ai | `ai_evaluation_dataset` | dataset_code、version_no、purpose_code、manifest_ref、approval_ref、status；独立评估集固定版本 | 候选 | DD-05原文:L352 |
+| DD-05 | MOD-18 | ai | `ai_evaluation_sample` | dataset_id、sample_ref、label_version_ref、classification、verification_state；样本事实及授权引用 | 候选 | DD-05原文:L353 |
+| DD-05 | MOD-18 | ai | `ai_evaluation_run` | dataset_id、deployment_version_id、policy_version_ref、prompt_version_ref、execution_job_ref、status；实际模型评估执行 | 候选 | DD-05原文:L354 |
+| DD-05 | MOD-18 | ai | `ai_evaluation_result` | run_id、sample_id、invocation_ref、output_ref、verification_state、metric_facts_ref；实际结果及独立标注 | 候选 | DD-05原文:L355 |
+| DD-05 | MOD-18 | ai | `ai_evaluation_judgment` | result_id、reviewer_ref、ground_truth_ref、judgment_code、evidence_ref、confirmed_at；真实核验与争议裁定 | 候选 | DD-05原文:L356 |
 
 同一Schema+表名唯一。未生成DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。

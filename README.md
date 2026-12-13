@@ -1,5 +1,13 @@
 # Orbit
 
+> **当前有效状态（DD-00～05，2026-12-14）：** 前序Git main `72431e81e68ab972aa2c52f9798e2c126d476f84` 已核验；DD-Q-001～108全部确认（累计108项），6/10专题确认、15/20领域模块完成本轮设计决策确认，344张候选业务表、184项关键测试未执行；DD-05本批待用户实际同步及核验。下一专题DD-06，DD-Q-109起。DD-00八项准出标准原文缺失，DD-08/09仍须收敛及准出。工程初始化、正式业务代码及生产操作未授权。
+
+当前入口：[详细设计](docs/08-detailed-design/README.md)、[DD-05](docs/08-detailed-design/DD-05-AI-Code-Review详细设计.md)、[决策记录](docs/08-detailed-design/DD-DECISION-详细设计决策记录.md)、[遗留事项](docs/08-detailed-design/DD-OPEN-ISSUES-详细设计遗留事项.md)、[交接记录](docs/08-detailed-design/DD-HANDOVER-会话交接记录.md)。
+
+DD-05正式设计、原评审稿及确认原文纳入阶段性增量；DD-01～04及前序需求、产品、架构正文不变。
+
+## 历史记录（以下原文件内容完整保留，旧状态不再作为当前授权依据）
+
 > **当前有效状态（DD-00～04，2026-12-13）：** 前序Git main `0fe2f7cc40d0224f9c3e88e0dce8965277098816` 已核验；用户已确认DD-Q-001～078（累计78项），5/10专题确认、13/20领域模块完成本轮设计决策确认，250张候选业务表、108项关键测试未执行；DD-04本批文档待用户实际同步及核验。下一专题DD-05，DD-Q-079起。DD-00八项准出标准原文缺失，DD-08/09仍须收敛及准出。工程初始化、正式业务代码及生产操作未授权。
 
 当前入口：[详细设计](docs/08-detailed-design/README.md)、[DD-04](docs/08-detailed-design/DD-04-需求及研发资源详细设计.md)、[决策记录](docs/08-detailed-design/DD-DECISION-详细设计决策记录.md)、[遗留事项](docs/08-detailed-design/DD-OPEN-ISSUES-详细设计遗留事项.md)、[交接记录](docs/08-detailed-design/DD-HANDOVER-会话交接记录.md)。
