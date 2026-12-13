@@ -1,6 +1,6 @@
 # Orbit · 详细设计候选数据表目录
 
-> V1.0｜467张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）、DD-05 94张（MOD-03 65、MOD-18 29）、DD-06 123张（MOD-04 51、MOD-05 72）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
+> V1.0｜546张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）、DD-05 94张（MOD-03 65、MOD-18 29）、DD-06 123张（MOD-04 51、MOD-05 72）、DD-07 79张（MOD-06 29、MOD-16 23、MOD-20 27）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
 
 | 专题 | 模块 | Schema | 表数 |
 | --- | --- | --- | --- |
@@ -21,6 +21,9 @@
 | DD-05 | MOD-18 | ai | 29 |
 | DD-06 | MOD-04 | release | 51 |
 | DD-06 | MOD-05 | production | 72 |
+| DD-07 | MOD-06 | insight | 29 |
+| DD-07 | MOD-16 | integration | 23 |
+| DD-07 | MOD-20 | exchange | 27 |
 
 ## 完整表目录
 
@@ -493,5 +496,84 @@
 | DD-06 | MOD-05 | production | `maintenance_verification_obligation` | maintenance_id、actual_effect_ref、scope_ref、verification_type、criterion_ref、applicability_ref、trigger_ref、due_at、responsibility_ref；独立验证义务 | 候选 | DD-06原文:L425 |
 | DD-06 | MOD-05 | production | `maintenance_verification_result` | obligation_id、result_version、actor_id、actual_subject_ref、result_code、evidence_ref、basis_ref、verified_at；实际结果及适用性引用 | 候选 | DD-06原文:L426 |
 | DD-06 | MOD-05 | production | `maintenance_closure_record` | maintenance_id、closure_type、actual_impact_snapshot_ref、verification_snapshot_ref、remaining_disposition_ref、approval_ref、archive_ref、closed_at；独立关闭/终止 | 候选 | DD-06原文:L427 |
+| DD-07 | MOD-06 | insight | `workbench_component_profile` | component_code、template_version_ref、query_key、param_schema_version、mandatory_ref；专业组件配置，公共模板仍MOD-14 | 候选 | DD-07原文:L353 |
+| DD-07 | MOD-06 | insight | `personal_layout` | person_id、view_type、scope_key、template_version_ref、row_version；合法个人偏好根 | 候选 | DD-07原文:L354 |
+| DD-07 | MOD-06 | insight | `personal_layout_item` | layout_id、component_code、position、visible_preference、allowed_filter_ref；受控布局，不存业务授权 | 候选 | DD-07原文:L355 |
+| DD-07 | MOD-06 | insight | `personal_focus` | person_id、object_type、object_ref、focus_type、display_order、valid_status；关注与快捷入口 | 候选 | DD-07原文:L356 |
+| DD-07 | MOD-06 | insight | `management_attention` | attention_no、owner_scope_ref、source_type、source_ref、trigger_identity、reason、owner_person_id、due_at、status、row_version；关注事项 | 候选 | DD-07原文:L357 |
+| DD-07 | MOD-06 | insight | `attention_evidence` | attention_id、basis_ref、snapshot_ref、evidence_ref、recorded_at；追加依据 | 候选 | DD-07原文:L358 |
+| DD-07 | MOD-06 | insight | `attention_impact` | attention_id、object_type、object_ref、impact_basis_ref；受影响对象，非源风险本体 | 候选 | DD-07原文:L359 |
+| DD-07 | MOD-06 | insight | `attention_decision` | attention_id、decision_no、decision_type、basis_ref、approval_ref、decider_person_id、decided_at；固定决定 | 候选 | DD-07原文:L360 |
+| DD-07 | MOD-06 | insight | `attention_action` | decision_id、action_key、target_type、target_ref、expected_version、command_ref、owner_person_id、due_at、status、effect_ref；合法源动作追踪 | 候选 | DD-07原文:L361 |
+| DD-07 | MOD-06 | insight | `attention_followup` | attention_id、action_id、source_result_ref、verification_ref、result_code、recorded_at；实际跟踪与解决证据 | 候选 | DD-07原文:L362 |
+| DD-07 | MOD-06 | insight | `metric_definition` | metric_code、name、object_type、owner_ref、current_version_ref；稳定指标编号 | 候选 | DD-07原文:L363 |
+| DD-07 | MOD-06 | insight | `metric_definition_version` | definition_id、version_no、formula_key、unit、precision_rule_ref、time_policy_ref、authority_ref、rule_version_ref、target_ref；专业计算规格 | 候选 | DD-07原文:L364 |
+| DD-07 | MOD-06 | insight | `metric_dimension_binding` | definition_version_id、dimension_code、filter_schema_ref、identity_rule_ref、aggregation_kind、disclosure_rule_ref；可用维度及披露规则 | 候选 | DD-07原文:L365 |
+| DD-07 | MOD-06 | insight | `metric_validation_case` | definition_version_id、case_key、sample_content_ref、expected_result_ref、purpose；固定可复算样本 | 候选 | DD-07原文:L366 |
+| DD-07 | MOD-06 | insight | `metric_validation_result` | case_id、run_ref、actual_result_ref、verifier_ref、judgment、evidence_ref；实际验证及核验 | 候选 | DD-07原文:L367 |
+| DD-07 | MOD-06 | insight | `metric_run` | definition_version_id、query_fingerprint、scope_ref、as_of、knowledge_cutoff、window_start/end、mode、job_ref、generation、status；计算意图 | 候选 | DD-07原文:L368 |
+| DD-07 | MOD-06 | insight | `metric_snapshot` | run_id、snapshot_no、snapshot_kind、definition_version_id、scope_manifest_ref、basis_fingerprint、created_at、validity_ref；固定结果集 | 候选 | DD-07原文:L369 |
+| DD-07 | MOD-06 | insight | `metric_value` | snapshot_id、dimension_key、value_decimal、numerator_decimal、denominator_decimal、sample_count、unknown_count、unit、value_status、completeness_code；数值及组成量 | 候选 | DD-07原文:L370 |
+| DD-07 | MOD-06 | insight | `metric_source_watermark` | run_id、source_key、source_scope_ref、version_or_cursor、last_success_at、observed_at、coverage_ref、state；每来源时效 | 候选 | DD-07原文:L371 |
+| DD-07 | MOD-06 | insight | `metric_lineage` | snapshot_id、value_id、lineage_type、manifest_ref、digest、retention_ref；受控证据索引非全量原始数据 | 候选 | DD-07原文:L372 |
+| DD-07 | MOD-06 | insight | `projection_generation` | projection_key、scope_key、generation、status、basis_ref、published_at；投影代次及当前指针候选 | 候选 | DD-07原文:L373 |
+| DD-07 | MOD-06 | insight | `projection_source_checkpoint` | generation_id、source_key、partition_key、confirmed_cursor、gap_ref、last_success_at；连续消费范围 | 候选 | DD-07原文:L374 |
+| DD-07 | MOD-06 | insight | `projection_fact_index` | generation_id、source_type、source_id、source_version、scope_ref、effective_at、recorded_at、typed_summary_ref；可重建查询索引，专用视图DD-08收敛 | 候选 | DD-07原文:L375 |
+| DD-07 | MOD-06 | insight | `report` | report_no、report_type、scope_ref、owner_person_id、current_revision_ref、status、row_version；报告身份 | 候选 | DD-07原文:L376 |
+| DD-07 | MOD-06 | insight | `report_revision` | report_id、revision_no、template_version_ref、period_ref、content_manifest_ref、corrects_revision_id、approval_ref、status；固定报告内容 | 候选 | DD-07原文:L377 |
+| DD-07 | MOD-06 | insight | `report_section` | revision_id、section_key、statement_type、content_ref、basis_ref、author_ref；事实/判断/AI候选分离 | 候选 | DD-07原文:L378 |
+| DD-07 | MOD-06 | insight | `report_snapshot_link` | revision_id、section_key、snapshot_id、value_ref、required_flag；实际报告固定指标依据 | 候选 | DD-07原文:L379 |
+| DD-07 | MOD-06 | insight | `report_publication` | revision_id、publisher_person_id、published_at、approval_ref、document_version_ref、digest、correction_reason_ref；实际发布事实 | 候选 | DD-07原文:L380 |
+| DD-07 | MOD-06 | insight | `management_suggestion` | source_revision_ref、invocation_ref、suggestion_key、statement_type、evidence_manifest_ref、target_ref、review_status、action_ref；AI候选及人工处置 | 候选 | DD-07原文:L381 |
+| DD-07 | MOD-16 | integration | `external_platform` | platform_code、provider_instance_key、environment_code、type、owner_ref、status；外部平台身份 | 候选 | DD-07原文:L387 |
+| DD-07 | MOD-16 | integration | `external_connection_version` | platform_id、version_no、endpoint_ref、protocol_code、credential_ref、service_identity_ref、policy_version_ref、validity；连接版本及秘密引用 | 候选 | DD-07原文:L388 |
+| DD-07 | MOD-16 | integration | `external_capability` | connection_version_id、capability_code、direction、contract_ref、grant_ref、scope_ref、purpose、limits_ref；授权能力，不是业务权限 | 候选 | DD-07原文:L389 |
+| DD-07 | MOD-16 | integration | `provider_contract_version` | platform_id、object_type、contract_version、schema_ref、state_mapping_ref、ordering_semantics、idempotency_capability；实际协议版本 | 候选 | DD-07原文:L390 |
+| DD-07 | MOD-16 | integration | `external_object_binding` | platform_id、external_type、external_key、relation_type、target_type、target_id、valid_status、row_version；外部内部稳定映射 | 候选 | DD-07原文:L391 |
+| DD-07 | MOD-16 | integration | `external_binding_revision` | binding_id、revision_no、scope_ref、effective_from/to、evidence_ref、confirmed_by、correction_ref；映射历史 | 候选 | DD-07原文:L392 |
+| DD-07 | MOD-16 | integration | `field_authority_version` | object_type、semantic_group、scope_ref、rule_version_ref、source_role、conflict_policy、effective_range；字段权威规则 | 候选 | DD-07原文:L393 |
+| DD-07 | MOD-16 | integration | `external_field_mapping` | authority_version_id、contract_version_id、source_path_key、target_field_key、transform_ref、dictionary_ref、null_policy；受控映射 | 候选 | DD-07原文:L394 |
+| DD-07 | MOD-16 | integration | `external_observation` | platform_id、object_type、external_key、observation_key、source_version、occurred_at、received_at、verified_at、channel、payload_ref、digest、verification_status；实际观察 | 候选 | DD-07原文:L395 |
+| DD-07 | MOD-16 | integration | `external_observation_field` | observation_id、field_key、presence_code、value_type、value_ref、mapping_version_ref；允许字段及语义组，不做任意领域EAV | 候选 | DD-07原文:L396 |
+| DD-07 | MOD-16 | integration | `external_current_pointer` | platform_id、external_type、external_key、semantic_group、observation_id、generation、validity_code、row_version；当前权威观察与代次保护 | 候选 | DD-07原文:L397 |
+| DD-07 | MOD-16 | integration | `integration_conflict` | binding_ref、semantic_group、source_observation_ref、target_version、authority_ref、conflict_type、owner_ref、status；冲突待核验 | 候选 | DD-07原文:L398 |
+| DD-07 | MOD-16 | integration | `conflict_resolution` | conflict_id、resolution_no、decision_ref、actor_ref、basis_ref、source_command_ref、effect_ref；决定及实际应用分离 | 候选 | DD-07原文:L399 |
+| DD-07 | MOD-16 | integration | `sync_scope` | platform_id、capability_ref、object_type、partition_key、scope_ref、mapping_version_ref、generation；受控同步范围 | 候选 | DD-07原文:L400 |
+| DD-07 | MOD-16 | integration | `sync_cursor` | sync_scope_id、generation、confirmed_cursor_ref、last_observation_ref、last_success_at、gap_ref、row_version；范围读取水位 | 候选 | DD-07原文:L401 |
+| DD-07 | MOD-16 | integration | `sync_run` | scope_id、trigger_identity、input_cursor_ref、job_ref、config_version_ref、status、started_at、finished_at；专业同步批次 | 候选 | DD-07原文:L402 |
+| DD-07 | MOD-16 | integration | `sync_item` | run_id、item_key、observation_ref、result_code、application_ref、error_ref；分项结果及未知 | 候选 | DD-07原文:L403 |
+| DD-07 | MOD-16 | integration | `integration_intent` | intent_key、platform_id、capability_ref、actor_ref、scope_ref、payload_digest、expected_basis_ref、job_ref、status；调用/开放意图 | 候选 | DD-07原文:L404 |
+| DD-07 | MOD-16 | integration | `external_call_attempt` | intent_id、attempt_no、execution_attempt_ref、dispatch_basis_ref、provider_request_ref、dispatch_state、sent_at、result_code；实际尝试 | 候选 | DD-07原文:L405 |
+| DD-07 | MOD-16 | integration | `external_outcome` | intent_id、attempt_id、provider_effect_key、outcome_type、actual_time、observation_ref、verification_status；真实外部效果 | 候选 | DD-07原文:L406 |
+| DD-07 | MOD-16 | integration | `integration_application` | observation_ref、target_type、target_ref、effect_key、source_command_ref、receipt_ref、status；源合法应用效果 | 候选 | DD-07原文:L407 |
+| DD-07 | MOD-16 | integration | `integration_reconciliation` | scope_ref、intent_ref、basis_ref、job_ref、status、verified_at、owner_ref；对账批次 | 候选 | DD-07原文:L408 |
+| DD-07 | MOD-16 | integration | `integration_reconciliation_item` | reconciliation_id、item_key、difference_type、source_ref、target_ref、decision_ref、actual_effect_ref、status；差异与处置 | 候选 | DD-07原文:L409 |
+| DD-07 | MOD-20 | exchange | `exchange_template_version` | object_type、template_ref、version_no、format_code、schema_ref、handler_key、atomic_policy_ref；模板专业内容 | 候选 | DD-07原文:L415 |
+| DD-07 | MOD-20 | exchange | `exchange_field_mapping` | template_version_id、mapping_version、sheet_key、source_column_key、target_field_key、transform_ref、null_policy、required_flag；固定字段映射 | 候选 | DD-07原文:L416 |
+| DD-07 | MOD-20 | exchange | `import_batch` | batch_no、mode、object_type、scope_ref、file_version_ref、file_digest、mapping_version_ref、owner_person_id、current_preview_ref、status、row_version；导入身份 | 候选 | DD-07原文:L417 |
+| DD-07 | MOD-20 | exchange | `import_source_row` | batch_id、sheet_key、row_no、raw_content_ref、parse_status、normalized_digest；真实来源行 | 候选 | DD-07原文:L418 |
+| DD-07 | MOD-20 | exchange | `import_normalized_value` | source_row_id、target_field_key、presence_code、value_ref、transform_version_ref、source_cell_ref；解析后字段及来源 | 候选 | DD-07原文:L419 |
+| DD-07 | MOD-20 | exchange | `import_validation_issue` | batch_id、preview_id、row_ref、group_ref、field_key、rule_ref、severity、error_code、evidence_ref、resolution_ref；预检及错误 | 候选 | DD-07原文:L420 |
+| DD-07 | MOD-20 | exchange | `import_preview` | batch_id、preview_no、basis_fingerprint、scope_ref、auth_generation、mapping_version_ref、atomic_policy、expires_at、status；固定预演 | 候选 | DD-07原文:L421 |
+| DD-07 | MOD-20 | exchange | `import_object_group` | preview_id、group_key、object_type、business_key_ref、target_ref、expected_version、proposed_action、normalized_manifest_ref；拟业务对象原子组 | 候选 | DD-07原文:L422 |
+| DD-07 | MOD-20 | exchange | `import_group_row` | group_id、source_row_id、relation_kind；来源行与业务组关系 | 候选 | DD-07原文:L423 |
+| DD-07 | MOD-20 | exchange | `import_group_dependency` | group_id、predecessor_group_id、dependency_kind、required_flag；实际前置依赖 | 候选 | DD-07原文:L424 |
+| DD-07 | MOD-20 | exchange | `import_conflict` | group_id、candidate_target_ref、source_basis_ref、target_basis_ref、conflict_type、status；查重和冲突事实 | 候选 | DD-07原文:L425 |
+| DD-07 | MOD-20 | exchange | `import_conflict_resolution` | conflict_id、decision_no、action_code、basis_ref、approval_ref、actor_ref；合法冲突处置 | 候选 | DD-07原文:L426 |
+| DD-07 | MOD-20 | exchange | `import_approval_basis` | batch_id、preview_id、plan_digest、approved_group_manifest_ref、approval_ref、scope_ref、auth_generation、validity_ref；正式导入批准范围 | 候选 | DD-07原文:L427 |
+| DD-07 | MOD-20 | exchange | `import_apply_group` | approval_basis_id、group_id、effect_key、execution_item_ref、expected_version、status、receipt_ref；独立正式执行组 | 候选 | DD-07原文:L428 |
+| DD-07 | MOD-20 | exchange | `import_apply_attempt` | apply_group_id、attempt_no、execution_attempt_ref、actual_basis_ref、result_code、error_ref；真实尝试 | 候选 | DD-07原文:L429 |
+| DD-07 | MOD-20 | exchange | `import_source_effect` | apply_group_id、target_type、target_ref、source_command_ref、receipt_ref、effect_kind、actual_version_ref、verification_status；源实际效果 | 候选 | DD-07原文:L430 |
+| DD-07 | MOD-20 | exchange | `migration_plan` | migration_no、source_namespace、scope_ref、owner_ref、cutover_at、acceptance_rule_ref、status；迁移计划 | 候选 | DD-07原文:L431 |
+| DD-07 | MOD-20 | exchange | `migration_batch_link` | migration_plan_id、import_batch_id、phase_kind、sequence_no；基础/在途/历史批次 | 候选 | DD-07原文:L432 |
+| DD-07 | MOD-20 | exchange | `migration_source_record` | migration_plan_id、source_identity、file_version_ref、source_row_ref、legacy_key、target_ref、mapping_ref、occurred_at、recorded_at、migrated_at；历史来源追溯 | 候选 | DD-07原文:L433 |
+| DD-07 | MOD-20 | exchange | `migration_attribute_evidence` | source_record_id、attribute_key、original_value_ref、evidence_state、verification_ref、mapping_ref；历史证据缺失/不适用 | 候选 | DD-07原文:L434 |
+| DD-07 | MOD-20 | exchange | `migration_takeover` | source_record_id、target_ref、current_basis_ref、responsibility_ref、unfinished_manifest_ref、approval_ref、source_effect_ref、status；在途接管 | 候选 | DD-07原文:L435 |
+| DD-07 | MOD-20 | exchange | `exchange_reconciliation` | batch_ref、migration_plan_ref、snapshot_ref、job_ref、status、basis_fingerprint、owner_ref；导入迁移对账 | 候选 | DD-07原文:L436 |
+| DD-07 | MOD-20 | exchange | `exchange_reconciliation_item` | reconciliation_id、item_key、difference_type、source_ref、target_ref、status、resolution_ref；差异及合法处置 | 候选 | DD-07原文:L437 |
+| DD-07 | MOD-20 | exchange | `migration_acceptance` | migration_plan_id、reconciliation_ref、acceptance_no、decision_ref、remaining_issue_manifest_ref、evidence_ref；正式迁移验收 | 候选 | DD-07原文:L438 |
+| DD-07 | MOD-20 | exchange | `export_request` | export_no、requester_person_id、purpose、query_manifest_ref、snapshot_ref、field_scope_ref、mask_policy_ref、approval_ref、auth_generation、status；导出意图 | 候选 | DD-07原文:L439 |
+| DD-07 | MOD-20 | exchange | `export_artifact` | export_request_id、file_version_ref、manifest_ref、digest、row_count、completeness_code、generated_at、expiry_at、status；实际文件及清单 | 候选 | DD-07原文:L440 |
+| DD-07 | MOD-20 | exchange | `export_download_fact` | artifact_id、actual_subject_ref、auth_basis_ref、downloaded_at、result_code、audit_ref；实际下载事实引用，非审计总表 | 候选 | DD-07原文:L441 |
 
 同一Schema+表名唯一。未生成DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
