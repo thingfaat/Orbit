@@ -25,6 +25,10 @@
 | DD-07 | MOD-16 | integration | 23 |
 | DD-07 | MOD-20 | exchange | 27 |
 
+## DD-08.1 处置基线（已确认方向）
+
+保留以下原546行完整历史索引及原定位，当前处置见[546行矩阵](DD-08.1/DD-08.1-B-546张候选表处置矩阵.md)、[541个物理候选目标](DD-08.1/DD-08.1-D-全局物理模型及ER.md)。R535、P4、M4→2、V/S/A各1；目标数541不含框架、临时、分区等，不冻结最终表数。原表状态为形成时候选，实际处置以DD081-TBL-001～546为准。未证明等价时保留原逻辑候选。
+
 ## 完整表目录
 
 | 专题 | 模块 | Schema | 原表名 | 原主要字段/职责 | 状态 | 原文定位 |
@@ -576,4 +580,4 @@
 | DD-07 | MOD-20 | exchange | `export_artifact` | export_request_id、file_version_ref、manifest_ref、digest、row_count、completeness_code、generated_at、expiry_at、status；实际文件及清单 | 候选 | DD-07原文:L440 |
 | DD-07 | MOD-20 | exchange | `export_download_fact` | artifact_id、actual_subject_ref、auth_basis_ref、downloaded_at、result_code、audit_ref；实际下载事实引用，非审计总表 | 候选 | DD-07原文:L441 |
 
-同一Schema+表名唯一。未生成DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
+同一Schema+表名唯一。已有关键DDL示例（未执行），未生成全库DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
