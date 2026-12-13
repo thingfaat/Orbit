@@ -1,6 +1,6 @@
-# Orbit · DD-00～05 需求承接矩阵
+# Orbit · DD-00～06 需求承接矩阵
 
-> V1.0｜直接重点需求453项（DD-02 62，DD-03 107，DD-04 164，DD-05 120；唯一FR ID），原编号按对象类型保留。
+> V1.0｜直接重点需求680项（DD-02 62，DD-03 107，DD-04 164，DD-05 120，DD-06 227；唯一FR ID），原编号按对象类型保留。
 
 来源：[AD-10A](../07-architecture/10A-架构需求追踪矩阵.md)；本次实际从Git main读取，blob `1ed13bafc85a59895f00dd035a505e8754691abb`。原DD-02第十二节和DD-03第13.1节的需求族展开为逐ID索引，已核对全部169个FR ID存在；不修改原SRS/PD/AD矩阵，不虚构逐项设计和测试覆盖。原AD-10A中按MOD-07～11匹配涉及181条记录（专题归属或能力机制出现该模块），本次重新统计一致，非额外181项独立完成需求。涉及MOD-17的跨领域需求继续按源专项设计承接。
 
@@ -459,6 +459,235 @@
 | FR:ACR-SEC-007 | DD-05 | MOD-03 | ACR-SEC-001～009 | 族级承接；DD-05 §6.2/6.3/6.5/6.8、8、9；动作/字段/API/AC逐项语义待核验 |
 | FR:ACR-SEC-008 | DD-05 | MOD-03 | ACR-SEC-001～009 | 族级承接；DD-05 §6.2/6.3/6.5/6.8、8、9；动作/字段/API/AC逐项语义待核验 |
 | FR:ACR-SEC-009 | DD-05 | MOD-03 | ACR-SEC-001～009 | 族级承接；DD-05 §6.2/6.3/6.5/6.8、8、9；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-001 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-002 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-003 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-004 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-005 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-006 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-007 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-CORE-008 | DD-06 | MOD-04 | REL-CORE-001～008 | 族级承接；DD-06 §2.1/2.2，UP-L01/02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-001 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-002 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-003 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-004 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-005 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-006 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-007 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-SCOPE-008 | DD-06 | MOD-04 | REL-SCOPE-001～008 | 族级承接；DD-06 §3.1，UP-L03；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-001 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-002 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-003 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-004 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-005 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-006 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-007 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-008 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-009 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-PLAN-010 | DD-06 | MOD-04 | REL-PLAN-001～010 | 族级承接；DD-06 §2.3，UP-L02；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-001 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-002 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-003 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-004 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-005 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-006 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-007 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-BASE-008 | DD-06 | MOD-04 | REL-BASE-001～008 | 族级承接；DD-06 §3.2/3.3，UP-L03/04；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-001 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-002 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-003 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-004 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-005 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-006 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-007 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-MAT-008 | DD-06 | MOD-04 | REL-MAT-001～008 | 族级承接；DD-06 §3.3/4.2，UP-L05；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-001 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-002 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-003 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-004 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-005 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-006 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-007 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-TEST-008 | DD-06 | MOD-04 | REL-TEST-001～008 | 族级承接；DD-06 §3.3，UP-L06；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-001 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-002 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-003 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-004 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-005 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-006 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-007 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-008 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ITSM-009 | DD-06 | MOD-04 | REL-ITSM-001～009 | 族级承接；DD-06 §2.3/4.1，UP-L07；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-001 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-002 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-003 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-004 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-005 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-006 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-007 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-REFREEZE-008 | DD-06 | MOD-04 | REL-REFREEZE-001～008 | 族级承接；DD-06 §3.4，UP-L08；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-001 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-002 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-003 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-004 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-005 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-006 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-007 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-DEPLOY-008 | DD-06 | MOD-04 | REL-DEPLOY-001～008 | 族级承接；DD-06 §4.2～4.4，UP-L09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-001 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-002 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-003 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-004 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-005 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-006 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-007 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-VERIFY-008 | DD-06 | MOD-04 | REL-VERIFY-001～008 | 族级承接；DD-06 §4.4，UP-L11；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-001 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-002 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-003 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-004 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-005 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-006 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-007 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-ASSESS-008 | DD-06 | MOD-04 | REL-ASSESS-001～008 | 族级承接；DD-06 §五，UP-L12；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-001 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-002 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-003 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-004 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-005 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-006 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:REL-GATE-007 | DD-06 | MOD-04 | REL-GATE-001～007 | 族级承接；DD-06 §3.3/4.1/4.2/4.4，UP-L04/11及公共门禁；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-001 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-002 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-003 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-004 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-005 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-006 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-007 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-CORE-008 | DD-06 | MOD-05 | INC-CORE-001～008 | 族级承接；DD-06 §6.1/6.2，UP-P01；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-001 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-002 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-003 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-004 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-005 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-006 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-007 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-IMPACT-008 | DD-06 | MOD-05 | INC-IMPACT-001～008 | 族级承接；DD-06 §6.2，UP-P02；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-001 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-002 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-003 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-004 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-005 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-006 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-007 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-008 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-009 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:INC-RESP-010 | DD-06 | MOD-05 | INC-RESP-001～010 | 族级承接；DD-06 §6.3，UP-P03；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-001 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-002 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-003 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-004 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-005 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-006 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-007 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-008 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-009 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-CORE-010 | DD-06 | MOD-05 | PRB-CORE-001～010 | 族级承接；DD-06 §6.4，UP-P04；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-001 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-002 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-003 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-004 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-005 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-006 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-007 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-008 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-FIX-009 | DD-06 | MOD-05 | PRB-FIX-001～009 | 族级承接；DD-06 §6.4，UP-P05；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-001 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-002 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-003 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-004 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-005 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-006 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-007 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-008 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-009 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:PRB-RCA-010 | DD-06 | MOD-05 | PRB-RCA-001～010 | 族级承接；DD-06 §6.4，UP-P12；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-001 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-002 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-003 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-004 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-005 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-006 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-007 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-008 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-009 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-CORE-010 | DD-06 | MOD-05 | OPS-CORE-001～010 | 族级承接；DD-06 §7.1，UP-P06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-001 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-002 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-003 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-004 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-005 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-006 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-007 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-PARAM-008 | DD-06 | MOD-05 | OPS-PARAM-001～008 | 族级承接；DD-06 §7.2～7.4，UP-P07；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-001 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-002 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-003 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-004 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-005 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-006 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-007 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-008 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-009 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-010 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SCRIPT-011 | DD-06 | MOD-05 | OPS-SCRIPT-001～011 | 族级承接；DD-06 §7.5，UP-P08；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-001 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-002 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-003 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-004 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-005 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-006 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-007 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-APP-008 | DD-06 | MOD-05 | OPS-APP-001～008 | 族级承接；DD-06 §7.1/7.5/7.6，UP-P06/08/09；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-001 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-002 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-003 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-004 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-005 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-006 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-007 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-008 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-009 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-010 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EXEC-011 | DD-06 | MOD-05 | OPS-EXEC-001～011 | 族级承接；DD-06 §7.2/7.6/7.7，UP-P09/10；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-001 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-002 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-003 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-004 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-005 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-006 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-007 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-008 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-VERIFY-009 | DD-06 | MOD-05 | OPS-VERIFY-001～009 | 族级承接；DD-06 §7.8，UP-P11；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-001 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-002 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-003 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-004 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-005 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-006 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-007 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-008 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-EFF-009 | DD-06 | MOD-05 | OPS-EFF-001～009 | 族级承接；DD-06 §7.8，UP-P13及MOD-02/06；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-001 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-002 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-003 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-004 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-005 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-006 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-007 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+| FR:OPS-SEC-008 | DD-06 | MOD-05 | OPS-SEC-001～008 | 族级承接；DD-06 §7.5/7.6/10.3，公共权限、文档、AI、安全及审计；动作/字段/API/AC逐项语义待核验 |
+
+以下DD-04/05跨专题记录保留历史检查点原文（其中“待开展”等旧状态不覆盖本次DD-06已确认状态）。
 
 ## DD-04 跨专题能力承接（不重复计入直接重点需求）
 
@@ -489,5 +718,24 @@
 | FR:OPS-SCRIPT-007 | MOD-05 | MOD-03 | 脚本专业审查事实，不执行生产脚本 |
 | FR:OPS-SEC-004 | MOD-05 | MOD-18 | 生产资料AI用途独立授权及阻断 |
 
-7项机制MOD-18：ACR-MODEL-001/002/006/008、ACR-SEC-002/003/004，已包含在120项中，不再次计数。原804项需求保持不变；累计453项直接重点需求编号级索引，不是验收通过数。DD-03涉及181条、DD-04涉及169条、DD-05涉及130条分别按各专题统计，不能相加作为完成数。原60项AC保留，DD05-T01～60逐编号承接，完整测试追踪在后续各专题及DD-09完成。
+7项机制MOD-18：ACR-MODEL-001/002/006/008、ACR-SEC-002/003/004，已包含在120项中，不再次计数。原804项需求保持不变；DD-05历史检查点累计453项直接重点需求编号级索引，不是验收通过数。DD-03涉及181条、DD-04涉及169条、DD-05涉及130条分别按各专题统计，不能相加作为完成数。原60项AC保留，DD05-T01～60逐编号承接，完整测试追踪在后续各专题及DD-09完成。
 
+## DD-06 跨专题能力承接（不重复计入直接重点需求）
+
+固定Git提交 `b93c44a4dc8803a041cafa2f0c790d3d8a28d711` 核对AD-10A blob `1ed13bafc85a59895f00dd035a505e8754691abb`；主要归属MOD-04 98项、MOD-05 129项，共227项；主要归属或能力机制涉及两模块共238条，另外11条如下。
+
+| 原ID | 主要专题模块 | DD-06实际机制 |
+| --- | --- | --- |
+| FR:REQ-PLN-007 | MOD-01 | MOD-04候选投产计划 |
+| FR:REQ-DEL-002 | MOD-01 | MOD-04版本范围关联 |
+| FR:REQ-DEL-003 | MOD-01 | MOD-04实际投产准备 |
+| FR:REQ-DEL-004 | MOD-01 | MOD-04定版结果引用 |
+| FR:REQ-DEL-005 | MOD-01 | MOD-04实际投产范围及效果 |
+| FR:REQ-DEL-006 | MOD-01 | MOD-04生产技术验证 |
+| FR:REQ-CHG-005 | MOD-01 | MOD-04范围调整 |
+| FR:REQ-MGT-006 | MOD-01 | MOD-05生产问题追溯 |
+| FR:ACR-RULE-011 | MOD-03 | MOD-05生产根因转规则候选 |
+| FR:ACR-RPT-009 | MOD-03 | MOD-05生产反向治理 |
+| FR:ACR-RPT-010 | MOD-03 | MOD-05治理任务及培养 |
+
+当前累计680个唯一直接FR编号级承接；各专题交叉记录可能重叠，不与直接需求数相加。93项专项规则范围及命名空间消歧、原122项AC及18项专项测试见[DD-06](DD-06-版本投产及生产治理详细设计.md)第十一、十二节。原804项需求不修改，逐项语义、验收充分性及真实验证待DD-08/09。

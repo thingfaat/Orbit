@@ -1,6 +1,6 @@
 # Orbit · 详细设计候选数据表目录
 
-> V1.0｜344张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）、DD-05 94张（MOD-03 65、MOD-18 29）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
+> V1.0｜467张唯一候选业务表；DD-02 90张、DD-03 78张、DD-04 82张（MOD-01 40、MOD-02 42）、DD-05 94张（MOD-03 65、MOD-18 29）、DD-06 123张（MOD-04 51、MOD-05 72）。设计决策已确认，表结构、字段类型、完整约束及索引尚待DD-08统一收敛。第三方框架内部表不计入。
 
 | 专题 | 模块 | Schema | 表数 |
 | --- | --- | --- | --- |
@@ -19,6 +19,8 @@
 | DD-04 | MOD-02 | work | 42 |
 | DD-05 | MOD-03 | review | 65 |
 | DD-05 | MOD-18 | ai | 29 |
+| DD-06 | MOD-04 | release | 51 |
+| DD-06 | MOD-05 | production | 72 |
 
 ## 完整表目录
 
@@ -368,5 +370,128 @@
 | DD-05 | MOD-18 | ai | `ai_evaluation_run` | dataset_id、deployment_version_id、policy_version_ref、prompt_version_ref、execution_job_ref、status；实际模型评估执行 | 候选 | DD-05原文:L354 |
 | DD-05 | MOD-18 | ai | `ai_evaluation_result` | run_id、sample_id、invocation_ref、output_ref、verification_state、metric_facts_ref；实际结果及独立标注 | 候选 | DD-05原文:L355 |
 | DD-05 | MOD-18 | ai | `ai_evaluation_judgment` | result_id、reviewer_ref、ground_truth_ref、judgment_code、evidence_ref、confirmed_at；真实核验与争议裁定 | 候选 | DD-05原文:L356 |
+| DD-06 | MOD-04 | release | `release_window` | window_no、calendar_purpose、owner_scope_ref、current_version_id、status、row_version；窗口稳定身份 | 候选 | DD-06原文:L296 |
+| DD-06 | MOD-04 | release | `release_window_version` | window_id、version_no、start_at、end_at、zone_id、calendar_version_ref、window_type、formal_source_ref、approval_ref；实际窗口版本 | 候选 | DD-06原文:L297 |
+| DD-06 | MOD-04 | release | `application_release` | release_no、system_id、window_id、release_mode、delivery_nature、current_scope_id、current_plan_id、lifecycle_status、row_version；独立应用版本 | 候选 | DD-06原文:L298 |
+| DD-06 | MOD-04 | release | `release_participant` | release_id、person_id、duty_code、effective_from/to、assignment_ref；专项责任历史 | 候选 | DD-06原文:L299 |
+| DD-06 | MOD-04 | release | `release_dependency` | release_id、dependent_release_ref、dependency_type、required_condition_ref、owner_id、due_at、actual_evidence_ref；跨系统/外部准备依赖 | 候选 | DD-06原文:L300 |
+| DD-06 | MOD-04 | release | `release_plan` | release_id、version_no、window_version_id、template_version_ref、predecessor_id、plan_kind、approval_ref；原始/当前批准及草稿计划 | 候选 | DD-06原文:L301 |
+| DD-06 | MOD-04 | release | `release_plan_node` | plan_id、node_code、calendar_version_ref、planned_at、deadline_at、required_flag、assessment_role、work_task_ref；版本化节点计划 | 候选 | DD-06原文:L302 |
+| DD-06 | MOD-04 | release | `release_node_dependency` | plan_id、predecessor_node_id、successor_node_id、condition_ref；必要节点依赖 | 候选 | DD-06原文:L303 |
+| DD-06 | MOD-04 | release | `release_node_actual` | release_id、plan_node_id、action_code、actual_at、actor_id、outcome_code、basis_ref、source_event_ref；实际节点行为，非考核结论 | 候选 | DD-06原文:L304 |
+| DD-06 | MOD-04 | release | `special_freeze_request` | release_id、original_plan_ref、proposed_plan_ref、reason_ref、impact_ref、compensation_ref、approval_ref、status；特殊定版申请 | 候选 | DD-06原文:L305 |
+| DD-06 | MOD-04 | release | `release_scope_candidate` | release_id、delivery_unit_ref、source_object_ref、candidate_state、proposed_at；多候选关系 | 候选 | DD-06原文:L306 |
+| DD-06 | MOD-04 | release | `release_scope_version` | release_id、version_no、predecessor_id、baseline_version_ref、approval_ref、scope_status；正式范围版本 | 候选 | DD-06原文:L307 |
+| DD-06 | MOD-04 | release | `release_scope_item` | scope_version_id、delivery_unit_ref、source_object_ref、required_flag、delivery_identity_key；批准交付范围成员 | 候选 | DD-06原文:L308 |
+| DD-06 | MOD-04 | release | `release_unit` | release_id、unit_code、component_type、system_ref、target_resource_ref；独立发布单元身份 | 候选 | DD-06原文:L309 |
+| DD-06 | MOD-04 | release | `release_unit_version` | unit_id、version_no、actual_component_ref、artifact_or_script_ref、environment_ref、content_fingerprint、predecessor_id；实际程序/脚本/配置版本 | 候选 | DD-06原文:L310 |
+| DD-06 | MOD-04 | release | `release_unit_scope_link` | scope_version_id、scope_item_id、unit_version_id、purpose、required_flag；交付与发布单元多对多 | 候选 | DD-06原文:L311 |
+| DD-06 | MOD-04 | release | `release_scope_change` | release_id、from_scope_id、candidate_scope_id、change_type、reason_ref、impact_ref、approval_ref、status；纳入/移出申请 | 候选 | DD-06原文:L312 |
+| DD-06 | MOD-04 | release | `release_scope_assessment` | scope_version_id、target_component_ref、attribution_ref、assessment_code、isolation_evidence_ref、actor_id、basis_generation；实际残留/共享/隔离核验 | 候选 | DD-06原文:L313 |
+| DD-06 | MOD-04 | release | `delivery_execution_guard` | delivery_identity_key、delivery_unit_ref、generation；全局合法交付确认保护资源 | 候选 | DD-06原文:L314 |
+| DD-06 | MOD-04 | release | `delivery_execution_claim` | guard_id、release_id、scope_item_id、claim_generation、claim_status、effective_from/to、resolution_ref；正式执行占用，未知保留 | 候选 | DD-06原文:L315 |
+| DD-06 | MOD-04 | release | `release_baseline_content` | release_id、baseline_type、baseline_version_ref、content_version_no、fingerprint、prior_content_id；专项固定内容及公共版本引用 | 候选 | DD-06原文:L316 |
+| DD-06 | MOD-04 | release | `release_baseline_link` | content_id、related_content_id、relation_type；组合基线及专项依赖固定引用 | 候选 | DD-06原文:L317 |
+| DD-06 | MOD-04 | release | `program_component` | program_content_id、unit_version_id、artifact_identity、digest_algorithm/digest、build_provenance_ref、environment_ref；制品及构建来源 | 候选 | DD-06原文:L318 |
+| DD-06 | MOD-04 | release | `program_source_ref` | program_component_id、repository_ref、object_format、commit_oid、tree_or_path_ref、build_source_ref；实际源码来源 | 候选 | DD-06原文:L319 |
+| DD-06 | MOD-04 | release | `material_item` | material_content_id、item_type、content_version_ref、unit_version_ref、applicability_ref、review_ref；材料固定成员 | 候选 | DD-06原文:L320 |
+| DD-06 | MOD-04 | release | `test_basis_item` | test_content_id、actual_test_ref、actual_environment_ref、target_program_ref、coverage_ref、defect_disposition_ref、report_version_ref；测试真实来源 | 候选 | DD-06原文:L321 |
+| DD-06 | MOD-04 | release | `test_applicability_assessment` | test_basis_item_id、target_content_id、difference_ref、impact_code、required_retest_ref、evidence_ref、verification_actor、basis_generation；测试适用核验 | 候选 | DD-06原文:L322 |
+| DD-06 | MOD-04 | release | `freeze_action` | release_id、freeze_type、content_id、plan_node_ref、action_kind、approval_ref、formal_evidence_ref、actual_at、actor_id；真实定版行为 | 候选 | DD-06原文:L323 |
+| DD-06 | MOD-04 | release | `refreeze_request` | release_id、request_no、reason_code、discovered_at、status、approval_ref、impact_assessment_ref、source_change_ref；重定版申请 | 候选 | DD-06原文:L324 |
+| DD-06 | MOD-04 | release | `refreeze_change_item` | request_id、object_type、old_ref、proposed_ref、difference_ref、change_class；实际变化 | 候选 | DD-06原文:L325 |
+| DD-06 | MOD-04 | release | `refreeze_basis_assessment` | request_id、affected_basis_ref、impact_code、required_action_ref、reuse_evidence_ref、assessed_generation；专项影响及MOD-09引用 | 候选 | DD-06原文:L326 |
+| DD-06 | MOD-04 | release | `release_external_authorization` | release_id、purpose、external_object_ref、observed_decision_ref、authorized_basis_ref、window_version_ref、validity_ref、verified_by/at；两类ITSM等正式决定适用引用 | 候选 | DD-06原文:L327 |
+| DD-06 | MOD-04 | release | `release_runbook` | release_id、version_no、basis_ref、approval_ref、predecessor_id；正式执行方案 | 候选 | DD-06原文:L328 |
+| DD-06 | MOD-04 | release | `release_runbook_step` | runbook_id、step_code、unit_version_ref、action_type、actor_duty_ref、review_duty_ref、planned_window_ref、precondition_ref、success_criterion_ref、stop_condition_ref、recovery_step_ref；受控步骤 | 候选 | DD-06原文:L329 |
+| DD-06 | MOD-04 | release | `release_step_dependency` | runbook_id、predecessor_step_id、successor_step_id、required_condition_ref；合法依赖 | 候选 | DD-06原文:L330 |
+| DD-06 | MOD-04 | release | `release_recovery_plan` | runbook_id、target_unit_ref、recovery_type、precondition_ref、strategy_ref、authorization_ref、verification_ref；回退/补偿方案 | 候选 | DD-06原文:L331 |
+| DD-06 | MOD-04 | release | `release_readiness_record` | release_id、delivery_content_id、runbook_id、basis_generation、basis_fingerprint、gate_evaluation_ref、actor_id、checked_at、valid_until、status；内部执行前核验事实 | 候选 | DD-06原文:L332 |
+| DD-06 | MOD-04 | release | `deployment_batch` | release_id、batch_no、runbook_id、readiness_ref、external_batch_ref、attempt_kind、prior_batch_id、actual_state、row_version；实际执行批次 | 候选 | DD-06原文:L333 |
+| DD-06 | MOD-04 | release | `deployment_step_run` | batch_id、step_id、actual_state、row_version；步骤运行身份 | 候选 | DD-06原文:L334 |
+| DD-06 | MOD-04 | release | `deployment_step_attempt` | step_run_id、attempt_no、actual_executor_ref、recorder_id、actual_started/finished_at、external_execution_ref、actual_object_ref、outcome_code、evidence_ref；独立实际尝试 | 候选 | DD-06原文:L335 |
+| DD-06 | MOD-04 | release | `deployment_actual_effect` | attempt_id、unit_version_ref、effect_identity、effect_kind、actual_target_ref、observed_state、observed_at、source_ref、evidence_ref；实际效果，可含违规或重复外部事实 | 候选 | DD-06原文:L336 |
+| DD-06 | MOD-04 | release | `deployment_reconciliation` | batch_id、attempt_ref、unknown_or_conflict_kind、source_observation_ref、resolution_ref、resolved_at、status；实际效果对账 | 候选 | DD-06原文:L337 |
+| DD-06 | MOD-04 | release | `release_exception` | batch_id、step_ref、impact_ref、severity_ref、paused_scope_ref、incident_ref、risk_ref、status；投产异常 | 候选 | DD-06原文:L338 |
+| DD-06 | MOD-04 | release | `release_recovery_action` | exception_id、decision_ref、action_type、target_ref、recovery_plan_ref、new_attempt_ref、remaining_impact_ref；授权继续/回退/补偿及实际关联 | 候选 | DD-06原文:L339 |
+| DD-06 | MOD-04 | release | `release_delivery_fact` | scope_item_ref、actual_effect_ref、delivery_identity_key、confirmation_ref、actual_delivery_state、actual_at、basis_ref；合法交付确认及事实，不删除异常观察 | 候选 | DD-06原文:L340 |
+| DD-06 | MOD-04 | release | `release_verification_obligation` | release_id、unit_ref、scope_item_ref、actual_basis_ref、verification_type、criterion_ref、applicability_ref、trigger_ref、due_at、responsibility_ref；实际验证义务 | 候选 | DD-06原文:L341 |
+| DD-06 | MOD-04 | release | `release_verification_result` | obligation_id、result_version、actual_subject_ref、actor_id、result_code、evidence_ref、effective_basis_ref、verified_at；技术/业务/恢复及延迟验证事实 | 候选 | DD-06原文:L342 |
+| DD-06 | MOD-04 | release | `release_closure_record` | release_id、closure_type、actual_range_ref、verification_snapshot_ref、open_governance_ref、approval_ref、archive_ref、closed_at；合法关闭/终止归档 | 候选 | DD-06原文:L343 |
+| DD-06 | MOD-04 | release | `release_assessment_rule_ref` | rule_version_ref、applicable_period_ref、object_grain、formula_ref、threshold_ref、rounding_ref、exception_policy_ref；正式制度专项引用 | 候选 | DD-06原文:L344 |
+| DD-06 | MOD-04 | release | `release_assessment_decision` | object_identity、period_key、rule_ref、actual_fact_ref、numerator_flag、denominator_flag、decision_kind、reason/evidence_ref、actor_id、prior_decision_id；正式认定及更正 | 候选 | DD-06原文:L345 |
+| DD-06 | MOD-04 | release | `release_assessment_forecast` | period_key、rule_ref、input_snapshot_ref、assumption_ref、calculation_generation、coverage_state、forecast_ref、calculated_at；非正式预测 | 候选 | DD-06原文:L346 |
+| DD-06 | MOD-05 | production | `incident` | incident_no、owner_system_id、category_ref、source_type、title、lifecycle_status、recovery_state、owner_person_id、current_impact_id、row_version；事件稳定身份 | 候选 | DD-06原文:L356 |
+| DD-06 | MOD-05 | production | `incident_source_ref` | incident_id、source_namespace、source_identity、source_observation_ref、evidence_ref；反馈/告警/外部事件来源 | 候选 | DD-06原文:L357 |
+| DD-06 | MOD-05 | production | `incident_time_fact` | incident_id、time_kind、value_at、certainty、source_ref、evidence_ref、observed_at、prior_fact_id、actor_id；独立时间事实 | 候选 | DD-06原文:L358 |
+| DD-06 | MOD-05 | production | `incident_participant` | incident_id、person_id、duty_code、effective_from/to、assignment_ref；应急负责人及协作履历 | 候选 | DD-06原文:L359 |
+| DD-06 | MOD-05 | production | `incident_timeline` | incident_id、event_kind、occurred_at、observed_at、source_object_ref、actor_id、evidence_ref；专项时间线（审计另属MOD-19） | 候选 | DD-06原文:L360 |
+| DD-06 | MOD-05 | production | `incident_impact_assessment` | incident_id、revision_no、assessment_at、actor_id、source_ref、scope_state、predecessor_id；影响评估版本 | 候选 | DD-06原文:L361 |
+| DD-06 | MOD-05 | production | `incident_impact_item` | assessment_id、target_system_ref、target_resource_ref、business_identity_ref、impact_type、certainty、extent_ref、evidence_ref；实际及潜在范围 | 候选 | DD-06原文:L362 |
+| DD-06 | MOD-05 | production | `incident_amount_fact` | impact_item_id、amount_kind、amount_value、currency_code、certainty、measurement_ref、evidence_ref；异常金额、受影响金额、实际损失 | 候选 | DD-06原文:L363 |
+| DD-06 | MOD-05 | production | `incident_severity_decision` | incident_id、decision_kind、severity_ref、rule_version_ref、basis_ref、actor_id、effective_at、prior_decision_id；初始/当前/正式分级及调整 | 候选 | DD-06原文:L364 |
+| DD-06 | MOD-05 | production | `incident_response_obligation` | incident_id、obligation_kind、rule_version_ref、calendar_ref、trigger_at、due_at、responsible_person_ref、generation、task_ref；响应及升级义务 | 候选 | DD-06原文:L365 |
+| DD-06 | MOD-05 | production | `incident_response_record` | obligation_id、response_kind、actual_at、actor_id、actual_result_ref、evidence_ref；有效响应事实 | 候选 | DD-06原文:L366 |
+| DD-06 | MOD-05 | production | `emergency_plan` | incident_id、version_no、objective_ref、impact_ref、operation_path、formal_authorization_ref、step_plan_ref、approval_ref；应急方案 | 候选 | DD-06原文:L367 |
+| DD-06 | MOD-05 | production | `emergency_action_ref` | emergency_plan_id、action_kind、maintenance_ref、release_ref、work_task_ref、actual_result_ref；实际授权处置引用 | 候选 | DD-06原文:L368 |
+| DD-06 | MOD-05 | production | `incident_recovery_assessment` | incident_id、version_no、recovery_scope_ref、remaining_impact_ref、actual_effect_ref、result_code、evidence_ref、actor_id；部分/全部恢复核验 | 候选 | DD-06原文:L369 |
+| DD-06 | MOD-05 | production | `incident_closure_record` | incident_id、recovery_assessment_ref、followup_problem_ref、remaining_disposition_ref、approval_ref、archive_ref、closed_at；独立关闭 | 候选 | DD-06原文:L370 |
+| DD-06 | MOD-05 | production | `problem` | problem_no、owner_system_id、title、owner_person_id、lifecycle_status、cause_status、row_version；生产问题身份 | 候选 | DD-06原文:L371 |
+| DD-06 | MOD-05 | production | `incident_problem_link` | incident_id、problem_id、relation_kind、confirmation_ref、valid_from/to；多对多及归并确认 | 候选 | DD-06原文:L372 |
+| DD-06 | MOD-05 | production | `problem_cause` | problem_id、cause_no、cause_type、current_revision_id、status；根因/促成因素身份 | 候选 | DD-06原文:L373 |
+| DD-06 | MOD-05 | production | `problem_cause_revision` | cause_id、revision_no、hypothesis_ref、proposed_by、verification_method_ref、predecessor_id；实际假设版本 | 候选 | DD-06原文:L374 |
+| DD-06 | MOD-05 | production | `problem_cause_evidence` | cause_revision_id、evidence_ref、evidence_kind、source_ref、support_or_counter、verification_ref；证据及反证 | 候选 | DD-06原文:L375 |
+| DD-06 | MOD-05 | production | `problem_cause_decision` | cause_revision_id、actor_id、conclusion_code、reason_ref、adjudication_ref、decided_at；人工核验/争议裁决 | 候选 | DD-06原文:L376 |
+| DD-06 | MOD-05 | production | `problem_version_relation` | problem_id、release_ref、actual_baseline_ref、relation_type、certainty、evidence_ref、confirmation_ref；疑似/确认引入、排除及实际修复版本 | 候选 | DD-06原文:L377 |
+| DD-06 | MOD-05 | production | `problem_treatment_plan` | problem_id、version_no、treatment_kind、objective_ref、approval_ref、due_at、responsibility_ref；应急/永久/预防治理计划 | 候选 | DD-06原文:L378 |
+| DD-06 | MOD-05 | production | `problem_fix_link` | treatment_plan_id、requirement_ref、delivery_unit_ref、task_ref、cause_ref、purpose；独立修复需求及任务关系 | 候选 | DD-06原文:L379 |
+| DD-06 | MOD-05 | production | `problem_effect_verification` | treatment_plan_id、actual_release_ref、target_scope_ref、observation_window_ref、criteria_ref、result_code、actor_id、evidence_ref、basis_ref；实际修复效果 | 候选 | DD-06原文:L380 |
+| DD-06 | MOD-05 | production | `problem_recurrence` | problem_id、related_incident_ref、prior_closure_ref、relation_kind、evidence_ref、confirmation_ref；复发/重开 | 候选 | DD-06原文:L381 |
+| DD-06 | MOD-05 | production | `problem_closure_record` | problem_id、closure_type、cause_decision_ref、effect_verification_ref、risk_acceptance_ref、postmortem_ref、approval_ref、closed_at；区分永久修复与风险接受 | 候选 | DD-06原文:L382 |
+| DD-06 | MOD-05 | production | `postmortem` | problem_ref、incident_ref、review_type、template_version_ref、current_revision_id、status、row_version；复盘身份及适用路径 | 候选 | DD-06原文:L383 |
+| DD-06 | MOD-05 | production | `postmortem_revision` | postmortem_id、revision_no、report_version_ref、cause_snapshot_ref、timeline_snapshot_ref、approval_ref；固定复盘报告 | 候选 | DD-06原文:L384 |
+| DD-06 | MOD-05 | production | `postmortem_action` | revision_id、action_code、control_gap_ref、owner_person_id、due_at、criterion_ref、work_task_ref、status；改进行动 | 候选 | DD-06原文:L385 |
+| DD-06 | MOD-05 | production | `governance_candidate` | action_id、candidate_type、source_cause_ref、candidate_content_ref、existing_rule_ref、validation_ref、approval_ref、published_target_ref；反向治理候选及实际发布引用 | 候选 | DD-06原文:L386 |
+| DD-06 | MOD-05 | production | `governance_effect_review` | candidate_id、effect_window_ref、sample_ref、recurrence_ref、outcome_ref、actor_id、evidence_ref；效果及复发跟踪 | 候选 | DD-06原文:L387 |
+| DD-06 | MOD-05 | production | `maintenance_request` | maintenance_no、owner_system_id、operation_type、reason_type、urgency_path、lifecycle_status、current_plan_id、row_version；维护申请 | 候选 | DD-06原文:L388 |
+| DD-06 | MOD-05 | production | `maintenance_source_link` | maintenance_id、source_type、source_object_ref、purpose、source_event_ref；事件/问题/独立业务来源多对多 | 候选 | DD-06原文:L389 |
+| DD-06 | MOD-05 | production | `maintenance_participant` | maintenance_id、person_id、duty_code、effective_from/to、assignment_ref；专项责任及独立审核职责 | 候选 | DD-06原文:L390 |
+| DD-06 | MOD-05 | production | `maintenance_plan_version` | maintenance_id、version_no、scope_version_id、risk_assessment_id、runbook_id、baseline_version_ref、approval_ref、prior_plan_id；固定方案 | 候选 | DD-06原文:L391 |
+| DD-06 | MOD-05 | production | `maintenance_risk_assessment` | maintenance_id、revision_no、rule_version_ref、risk_level_ref、basis_ref、reversibility_ref、assessor_id、evidence_ref；多维风险 | 候选 | DD-06原文:L392 |
+| DD-06 | MOD-05 | production | `maintenance_risk_factor` | assessment_id、factor_type、assessment_code、impact_ref、evidence_ref；资金/身份/可逆性等逐项依据 | 候选 | DD-06原文:L393 |
+| DD-06 | MOD-05 | production | `maintenance_scope_version` | maintenance_id、version_no、scope_fingerprint、environment_ref、scope_status、basis_ref；批准数据/参数范围 | 候选 | DD-06原文:L394 |
+| DD-06 | MOD-05 | production | `maintenance_scope_item` | scope_version_id、resource_namespace、object_type、authorized_condition_ref、object_identity_evidence_ref、expected_quantity_ref、amount_ref、deviation_rule_ref、precondition_ref、stop_condition_ref；授权范围及约束 | 候选 | DD-06原文:L395 |
+| DD-06 | MOD-05 | production | `operation_scope_guard` | environment_key、resource_namespace_key、generation；跨投产/维护声明共同保护键 | 候选 | DD-06原文:L396 |
+| DD-06 | MOD-05 | production | `operation_scope_claim` | guard_id、source_object_type/id、plan_or_basis_ref、scope_item_ref、claim_status、effective_from/to、generation、resolution_ref；准备执行/未知效果的声明 | 候选 | DD-06原文:L397 |
+| DD-06 | MOD-05 | production | `operation_scope_conflict` | claim_ref、other_claim_ref、overlap_code、evidence_ref、coordination_ref、resolution_ref、status；实际冲突及合法处置 | 候选 | DD-06原文:L398 |
+| DD-06 | MOD-05 | production | `parameter_identity` | system_ref、environment_ref、namespace_key、parameter_key、classification_ref、allowed_value_rule_ref；合法参数身份及范围来源 | 候选 | DD-06原文:L399 |
+| DD-06 | MOD-05 | production | `parameter_change` | scope_item_id、parameter_id、prior_value_evidence_ref、requested_value_ref、approved_value_ref、effective_condition_ref；实际批准的参数变更目标 | 候选 | DD-06原文:L400 |
+| DD-06 | MOD-05 | production | `parameter_observation` | parameter_change_id、observation_kind、actual_value_ref、source_ref、observed_at、evidence_ref、actor_id；前置/执行后/恢复值证据 | 候选 | DD-06原文:L401 |
+| DD-06 | MOD-05 | production | `temporary_measure` | source_object_ref、parameter_change_ref、actual_effect_ref、authorization_ref、restore_condition_ref、restore_due_at、owner_person_id、status、row_version；临时措施及恢复治理 | 候选 | DD-06原文:L402 |
+| DD-06 | MOD-05 | production | `temporary_measure_revision` | measure_id、revision_no、prior_due_at、new_due_at、reason_ref、approval_ref、restore_plan_ref；延期/变更历史 | 候选 | DD-06原文:L403 |
+| DD-06 | MOD-05 | production | `temporary_restore_record` | measure_id、actual_restore_attempt_ref、result_ref、verification_ref、remaining_impact_ref、actual_at；实际恢复及独立核验 | 候选 | DD-06原文:L404 |
+| DD-06 | MOD-05 | production | `maintenance_script` | maintenance_id、script_no、script_kind、current_version_id；脚本稳定身份 | 候选 | DD-06原文:L405 |
+| DD-06 | MOD-05 | production | `maintenance_script_version` | script_id、version_no、document_version_ref、digest_algorithm/digest、scope_version_ref、environment_ref、author_person_id、expected_effect_ref、precondition_ref、stop_condition_ref；固定脚本 | 候选 | DD-06原文:L406 |
+| DD-06 | MOD-05 | production | `maintenance_script_review_ref` | plan_version_id、script_version_id、review_target_ref、review_coverage_ref、quality_check_ref、basis_generation；实际AI专项审查引用 | 候选 | DD-06原文:L407 |
+| DD-06 | MOD-05 | production | `maintenance_independent_review` | plan_version_id、script_version_ref、review_duty_ref、reviewer_person_id、separation_basis_ref、result_code、evidence_ref、approval_or_check_ref、basis_generation；独立人审专项事实 | 候选 | DD-06原文:L408 |
+| DD-06 | MOD-05 | production | `maintenance_runbook` | maintenance_id、version_no、approval_ref、predecessor_id；批准维护方案步骤版本 | 候选 | DD-06原文:L409 |
+| DD-06 | MOD-05 | production | `maintenance_runbook_step` | runbook_id、step_code、action_type、script_version_ref、parameter_change_ref、scope_item_ref、responsibility_ref、precondition_ref、success_criterion_ref、stop_condition_ref、recovery_plan_ref；步骤 | 候选 | DD-06原文:L410 |
+| DD-06 | MOD-05 | production | `maintenance_step_dependency` | runbook_id、predecessor_step_id、successor_step_id、required_condition_ref；实际前置依赖 | 候选 | DD-06原文:L411 |
+| DD-06 | MOD-05 | production | `maintenance_recovery_plan` | runbook_id、target_scope_ref、recovery_type、retention_evidence_requirement_ref、precondition_ref、strategy_ref、authorization_ref、verification_ref；合法回退/补偿 | 候选 | DD-06原文:L412 |
+| DD-06 | MOD-05 | production | `maintenance_external_authorization` | maintenance_id、purpose、external_object_ref、observed_decision_ref、authorized_plan_ref、scope_ref、executor_scope_ref、window_ref、validity_ref；多个正式外部授权引用 | 候选 | DD-06原文:L413 |
+| DD-06 | MOD-05 | production | `maintenance_precheck` | plan_version_id、actual_observation_ref、actual_environment_ref、actual_scope_proof_ref、observed_quantity_ref、observed_amount_ref、actual_script_ref、observed_at、actor_id、generation；执行前观察 | 候选 | DD-06原文:L414 |
+| DD-06 | MOD-05 | production | `maintenance_precheck_item` | precheck_id、scope_item_ref、check_kind、match_code、difference_ref、evidence_ref、assessor_id；身份/业务条件/数量等逐项核验 | 候选 | DD-06原文:L415 |
+| DD-06 | MOD-05 | production | `maintenance_readiness_record` | plan_version_id、precheck_id、gate_evaluation_ref、actual_executor_ref、external_qualification_ref、basis_fingerprint、generation、checked_at、valid_until、status；内部执行前核验事实 | 候选 | DD-06原文:L416 |
+| DD-06 | MOD-05 | production | `maintenance_execution_batch` | maintenance_id、runbook_id、batch_no、readiness_ref、external_batch_ref、prior_batch_id、actual_state、row_version；实际执行批次 | 候选 | DD-06原文:L417 |
+| DD-06 | MOD-05 | production | `maintenance_step_run` | batch_id、step_id、actual_state、row_version；步骤运行 | 候选 | DD-06原文:L418 |
+| DD-06 | MOD-05 | production | `maintenance_step_attempt` | step_run_id、attempt_no、actual_executor_ref、recorder_id、actual_script_or_parameter_ref、external_execution_ref、actual_started/finished_at、outcome_code、evidence_ref；真实尝试 | 候选 | DD-06原文:L419 |
+| DD-06 | MOD-05 | production | `maintenance_actual_effect` | attempt_id、effect_identity、effect_kind、actual_scope_ref、actual_object_proof_ref、observed_at、source_ref、evidence_ref；实际效果（允许异常历史） | 候选 | DD-06原文:L420 |
+| DD-06 | MOD-05 | production | `maintenance_effect_measure` | effect_id、measure_kind、value_decimal、unit_code、currency_code、completeness_state、source_ref；查询数、行操作数、业务对象数、金额及剩余影响等不同口径 | 候选 | DD-06原文:L421 |
+| DD-06 | MOD-05 | production | `maintenance_reconciliation` | batch_id、attempt_ref、unknown_or_conflict_kind、actual_observation_ref、resolution_ref、status；实际未知/矛盾对账 | 候选 | DD-06原文:L422 |
+| DD-06 | MOD-05 | production | `maintenance_exception` | batch_id、attempt_ref、difference_ref、actual_impact_ref、paused_scope_ref、incident_ref、risk_ref、status；实际异常 | 候选 | DD-06原文:L423 |
+| DD-06 | MOD-05 | production | `maintenance_recovery_action` | exception_id、decision_ref、recovery_plan_ref、target_ref、new_attempt_ref、remaining_impact_ref；批准处置及实际关联 | 候选 | DD-06原文:L424 |
+| DD-06 | MOD-05 | production | `maintenance_verification_obligation` | maintenance_id、actual_effect_ref、scope_ref、verification_type、criterion_ref、applicability_ref、trigger_ref、due_at、responsibility_ref；独立验证义务 | 候选 | DD-06原文:L425 |
+| DD-06 | MOD-05 | production | `maintenance_verification_result` | obligation_id、result_version、actor_id、actual_subject_ref、result_code、evidence_ref、basis_ref、verified_at；实际结果及适用性引用 | 候选 | DD-06原文:L426 |
+| DD-06 | MOD-05 | production | `maintenance_closure_record` | maintenance_id、closure_type、actual_impact_snapshot_ref、verification_snapshot_ref、remaining_disposition_ref、approval_ref、archive_ref、closed_at；独立关闭/终止 | 候选 | DD-06原文:L427 |
 
 同一Schema+表名唯一。未生成DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
