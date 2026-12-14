@@ -585,3 +585,7 @@
 | DD-07 | MOD-20 | exchange | `export_download_fact` | artifact_id、actual_subject_ref、auth_basis_ref、downloaded_at、result_code、audit_ref；实际下载事实引用，非审计总表 | 候选 | DD-07原文:L441 |
 
 同一Schema+表名唯一。已有关键DDL示例（未执行），未生成全库DDL、未执行数据库迁移；禁止按候选表目录直接宣称数据库设计完成。
+
+## DD-08.3 契约承接（方向已确认）
+
+原546候选、541物理目标及126模型族不变；1059 JSON Schema组件不等于实体或数据库表。字段映射、完整约束及DDL仍待收敛。见[DD-08.3 正式设计](DD-08.3/DD-08.3-API及公共契约收敛.md)、[G决策及遗留](DD-08.3/DD-08.3-G-已确认决策及遗留事项.md)、[交接](DD-08.3/CHECKPOINT.md)。
